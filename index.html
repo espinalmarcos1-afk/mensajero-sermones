@@ -259,13 +259,49 @@
       font-size: 1.08rem;
     }
 
-    @media print {
-      .sidebar, .hero, .actions, .pulpito-banner, .no-print {
-        display: none !important;
-      }
-      body { background: #fff; }
-      .panel { border: none; box-shadow: none; padding: 0; }
-    }
+  body.pulpito main,
+body.pulpito .panel,
+body.pulpito .grid,
+body.pulpito .pulpito-banner {
+  display: block;
+}
+
+body.pulpito .pulpito-banner {
+  display: flex;
+}
+
+body.pulpito textarea,
+body.pulpito input {
+  color: inherit;
+  resize: none;
+}
+
+@media print {
+  .sidebar,
+  .hero,
+  .actions,
+  .pulpito-banner,
+  .editor-controls,
+  .no-print,
+  button {
+    display: none !important;
+  }
+  body,
+  main,
+  .panel,
+  .grid,
+  textarea,
+  input {
+    display: block !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+}
+
   </style>
 </head>
 <body>
