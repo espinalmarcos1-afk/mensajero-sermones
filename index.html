@@ -1,1 +1,575 @@
-[https://youtube.com/@espinalmarcos1?si=2tFhG9FwIr-T4zqI](https://youtube.com/@espinalmarcos1?si=2tFhG9FwIr-T4zqI)).
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Mensajero de Dios — Taller de Sermones</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --ink: #132238;
+      --muted: #556273;
+      --accent: #0f294a;
+      --gold: #b5892e;
+      --accent-ink: #ffffff;
+      --border: #dcd8ce;
+      --danger: #9e2a2b;
+      --soft: #eef2f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      min-height: 100vh;
+    }
+    aside {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand img {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .yt-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #fff3f3;
+      color: #b42318;
+      border: 1px solid #f3c2c2;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    main {
+      padding: 24px;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    h1, h2, h3 { margin: 0; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .btn.danger { color: var(--danger); border-color: #e3b5b6; }
+    .btn.small { padding: 5px 9px; font-size: 12px; }
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea { min-height: 84px; resize: vertical; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .04em; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .sermon-list { display: flex; flex-direction: column; gap: 6px; overflow: auto; }
+    .sermon-item {
+      text-align: left;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--soft);
+      cursor: pointer;
+    }
+    .sermon-item.active { border-color: var(--gold); background: #f8f3e6; }
+    .truth-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fcfcfb;
+    }
+    .sub-block { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .list-row { display: flex; gap: 8px; margin-bottom: 6px; }
+    .status { font-size: 12px; color: var(--muted); }
+    .pulpit {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      font-size: 20px;
+      line-height: 1.65;
+    }
+    .pulpit.active { display: block; }
+    .pulpit h1 { font-size: 34px; margin-bottom: 6px; }
+    .pulpit .base { color: var(--accent); font-weight: 700; margin-bottom: 24px; }
+    .pulpit .truth { margin: 22px 0; padding-left: 16px; border-left: 4px solid var(--gold); }
+    footer.site-footer {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media (max-width: 820px) {
+      .app { grid-template-columns: 1fr; }
+      aside { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+    @media print {
+      aside, .no-print { display: none !important; }
+      main { max-width: 100%; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <img src="logo.png" alt="Logo El Mensajero de Dios" onerror="this.style.display='none'" />
+      <p class="brand-title">El Mensajero de Dios</p>
+      <div class="brand-sub">Biblia · Historia · Teología · Vida Cristiana</div>
+      <a class="yt-link" href="https://youtube.com/@espinalmarcos1?si=2tFhG9FwIr-T4zqI" target="_blank" rel="noopener noreferrer">
+        ▶ Ver canal en YouTube
+      </a>
+    </div>
+
+    <div class="row" style="justify-content: space-between;">
+      <h2>Sermones</h2>
+      <button class="btn primary small" onclick="newSermon()">+ Nuevo</button>
+    </div>
+    <input id="searchInput" placeholder="Buscar por tema o base..." oninput="renderList()" />
+    <div id="sermonList" class="sermon-list"></div>
+
+    <div class="sub-block">
+      <label>Google Drive (opcional)</label>
+      <input id="clientIdInput" placeholder="Pega tu Google Client ID" oninput="saveClientId()" style="margin-bottom:6px;" />
+      <div class="row">
+        <button class="btn small" onclick="connectDrive()">Conectar</button>
+        <button class="btn small" onclick="uploadToDrive()">Subir JSON</button>
+        <button class="btn small" onclick="loadFromDrive()">Cargar Drive</button>
+      </div>
+      <div id="driveStatus" class="status" style="margin-top:6px;">Modo local activo</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="row no-print" style="justify-content: space-between; margin-bottom: 16px;">
+      <div>
+        <span id="saveStatus" class="status">Guardado local</span>
+      </div>
+      <div class="row">
+        <button class="btn small" onclick="togglePulpit()">Modo Púlpito</button>
+        <button class="btn small" onclick="duplicateSermon()">Duplicar</button>
+        <button class="btn small" onclick="exportMarkdown()">Exportar .MD</button>
+        <button class="btn small" onclick="window.print()">Imprimir / PDF</button>
+        <button class="btn small danger" onclick="deleteSermon()">Eliminar</button>
+      </div>
+    </div>
+
+    <section id="editorView">
+      <div class="card">
+        <div class="row" style="gap:12px;">
+          <div style="flex:2; min-width:220px;">
+            <label>Tema</label>
+            <input id="titleInput" oninput="updateField('title', this.value)" placeholder="Ej. Gracia que sostiene" />
+          </div>
+          <div style="flex:1; min-width:180px;">
+            <label>Base bíblica</label>
+            <input id="baseInput" oninput="updateField('base', this.value)" placeholder="Ej. 2 Corintios 12:9" />
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <label>Introducción</label>
+          <textarea id="introInput" oninput="updateField('intro', this.value)" placeholder="Gancho, contexto y propósito del mensaje..."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
+          <h3>Verdades, citas y aplicaciones</h3>
+          <button class="btn primary small" onclick="addTruth()">+ Agregar verdad</button>
+        </div>
+        <div id="truthsContainer"></div>
+      </div>
+
+      <div class="card">
+        <label>Cierre</label>
+        <textarea id="closingInput" oninput="updateField('closing', this.value)" placeholder="Resumen, llamado y oración final..."></textarea>
+      </div>
+    </section>
+
+    <section id="pulpitView" class="pulpit"></section>
+
+    <footer class="site-footer no-print">
+      <span><strong>El Mensajero de Dios</strong> · Proclamando la verdad eterna con sabiduría y gracia</span>
+      <a href="https://youtube.com/@espinalmarcos1?si=2tFhG9FwIr-T4zqI" target="_blank" rel="noopener noreferrer">Canal de YouTube (@espinalmarcos1)</a>
+    </footer>
+  </main>
+</div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+const STORAGE_KEY = 'mensajero_sermones_v1';
+const CLIENT_KEY = 'mensajero_drive_client_id';
+const FOLDER_NAME = 'El_Mensajero_de_Dios_Sermones';
+
+let state = { sermons: [], activeId: null };
+let accessToken = null;
+let pulpitMode = false;
+
+function uid() { return 's_' + Math.random().toString(36).slice(2, 9); }
+
+function defaultSermon() {
+  return {
+    id: uid(),
+    title: 'Nuevo sermón',
+    base: '',
+    intro: '',
+    truths: [
+      { id: uid(), heading: 'Primera verdad', notes: '', citations: [''], applications: [''] }
+    ],
+    closing: '',
+    updatedAt: new Date().toISOString()
+  };
+}
+
+function loadState() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    state = JSON.parse(raw);
+  } else {
+    const first = defaultSermon();
+    state = { sermons: [first], activeId: first.id };
+    persistLocal();
+  }
+  const cid = localStorage.getItem(CLIENT_KEY);
+  if (cid) document.getElementById('clientIdInput').value = cid;
+}
+
+function persistLocal() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  document.getElementById('saveStatus').textContent = 'Guardado local · ' + new Date().toLocaleTimeString();
+}
+
+function currentSermon() {
+  return state.sermons.find(s => s.id === state.activeId) || state.sermons[0];
+}
+
+function newSermon() {
+  const s = defaultSermon();
+  state.sermons.unshift(s);
+  state.activeId = s.id;
+  persistLocal();
+  renderAll();
+}
+
+function duplicateSermon() {
+  const cur = currentSermon();
+  if (!cur) return;
+  const copy = JSON.parse(JSON.stringify(cur));
+  copy.id = uid();
+  copy.title = cur.title + ' (Copia)';
+  state.sermons.unshift(copy);
+  state.activeId = copy.id;
+  persistLocal();
+  renderAll();
+}
+
+function deleteSermon() {
+  if (state.sermons.length <= 1) return alert('Debe quedar al menos un sermón.');
+  state.sermons = state.sermons.filter(s => s.id !== state.activeId);
+  state.activeId = state.sermons[0].id;
+  persistLocal();
+  renderAll();
+}
+
+function updateField(field, value) {
+  const s = currentSermon();
+  if (!s) return;
+  s[field] = value;
+  s.updatedAt = new Date().toISOString();
+  persistLocal();
+  renderList();
+}
+
+function addTruth() {
+  const s = currentSermon();
+  s.truths.push({ id: uid(), heading: '', notes: '', citations: [''], applications: [''] });
+  persistLocal();
+  renderTruths();
+}
+
+function removeTruth(tIdx) {
+  const s = currentSermon();
+  s.truths.splice(tIdx, 1);
+  persistLocal();
+  renderTruths();
+}
+
+function addCitation(tIdx) {
+  currentSermon().truths[tIdx].citations.push('');
+  persistLocal();
+  renderTruths();
+}
+
+function addApplication(tIdx) {
+  currentSermon().truths[tIdx].applications.push('');
+  persistLocal();
+  renderTruths();
+}
+
+function renderList() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const el = document.getElementById('sermonList');
+  el.innerHTML = '';
+  state.sermons
+    .filter(s => (s.title + ' ' + s.base).toLowerCase().includes(q))
+    .forEach(s => {
+      const btn = document.createElement('button');
+      btn.className = 'sermon-item' + (s.id === state.activeId ? ' active' : '');
+      btn.innerHTML = `<div style="font-weight:700;">${escapeHtml(s.title || 'Sin título')}</div><div class="status">${escapeHtml(s.base || 'Sin base')}</div>`;
+      btn.onclick = () => { state.activeId = s.id; pulpitMode = false; renderAll(); };
+      el.appendChild(btn);
+    });
+}
+
+function renderTruths() {
+  const s = currentSermon();
+  const container = document.getElementById('truthsContainer');
+  container.innerHTML = '';
+  s.truths.forEach((t, tIdx) => {
+    const div = document.createElement('div');
+    div.className = 'truth-card';
+    div.innerHTML = `
+      <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+        <strong>Verdad ${tIdx + 1}</strong>
+        <button class="btn small danger" onclick="removeTruth(${tIdx})">Quitar</button>
+      </div>
+      <label>Enunciado de la verdad</label>
+      <input value="${escapeAttr(t.heading)}" oninput="currentSermon().truths[${tIdx}].heading=this.value; persistLocal();" placeholder="Ej. La debilidad abre espacio al poder de Dios" />
+      <div style="margin-top:8px;">
+        <label>Desarrollo / explicación</label>
+        <textarea oninput="currentSermon().truths[${tIdx}].notes=this.value; persistLocal();" placeholder="Notas breves para predicar...">${escapeHtml(t.notes || '')}</textarea>
+      </div>
+      <div class="sub-block">
+        <div class="row" style="justify-content:space-between; margin-bottom:6px;">
+          <label style="margin:0;">Citas bíblicas</label>
+          <button class="btn small" onclick="addCitation(${tIdx})">+ Cita</button>
+        </div>
+        ${t.citations.map((c, cIdx) => `
+          <div class="list-row">
+            <input value="${escapeAttr(c)}" oninput="currentSermon().truths[${tIdx}].citations[${cIdx}]=this.value; persistLocal();" placeholder="Ej. 2 Corintios 12:9-10 (RVR1960)" />
+          </div>
+        `).join('')}
+      </div>
+      <div class="sub-block">
+        <div class="row" style="justify-content:space-between; margin-bottom:6px;">
+          <label style="margin:0;">Aplicaciones</label>
+          <button class="btn small" onclick="addApplication(${tIdx})">+ Aplicación</button>
+        </div>
+        ${t.applications.map((a, aIdx) => `
+          <div class="list-row">
+            <input value="${escapeAttr(a)}" oninput="currentSermon().truths[${tIdx}].applications[${aIdx}]=this.value; persistLocal();" placeholder="Ej. Entregar esta semana una decisión en oración" />
+          </div>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function renderAll() {
+  const s = currentSermon();
+  renderList();
+  document.getElementById('titleInput').value = s.title || '';
+  document.getElementById('baseInput').value = s.base || '';
+  document.getElementById('introInput').value = s.intro || '';
+  document.getElementById('closingInput').value = s.closing || '';
+  renderTruths();
+  document.getElementById('editorView').style.display = pulpitMode ? 'none' : 'block';
+  document.getElementById('pulpitView').classList.toggle('active', pulpitMode);
+  if (pulpitMode) renderPulpit();
+}
+
+function renderPulpit() {
+  const s = currentSermon();
+  const p = document.getElementById('pulpitView');
+  p.innerHTML = `
+    <h1>${escapeHtml(s.title || 'Sin título')}</h1>
+    <div class="base">Base: ${escapeHtml(s.base || '—')}</div>
+    <p><strong>Introducción:</strong> ${escapeHtml(s.intro || '')}</p>
+    ${s.truths.map((t, i) => `
+      <div class="truth">
+        <h3>${i + 1}. ${escapeHtml(t.heading || 'Verdad')}</h3>
+        <p>${escapeHtml(t.notes || '')}</p>
+        ${t.citations.filter(Boolean).length ? `<p><strong>Citas:</strong> ${t.citations.filter(Boolean).map(escapeHtml).join(' · ')}</p>` : ''}
+        ${t.applications.filter(Boolean).length ? `<p><strong>Aplicaciones:</strong></p><ul>${t.applications.filter(Boolean).map(a => `<li>${escapeHtml(a)}</li>`).join('')}</ul>` : ''}
+      </div>
+    `).join('')}
+    <p><strong>Cierre:</strong> ${escapeHtml(s.closing || '')}</p>
+  `;
+}
+
+function togglePulpit() { pulpitMode = !pulpitMode; renderAll(); }
+
+function exportMarkdown() {
+  const s = currentSermon();
+  const lines = [
+    `# ${s.title || 'Sermón'}`,
+    `**Ministerio:** El Mensajero de Dios`,
+    `**Base:** ${s.base || ''}`,
+    `\n## Introducción\n${s.intro || ''}`,
+    ...s.truths.map((t, i) => [
+      `\n## ${i + 1}. ${t.heading || 'Verdad'}`,
+      t.notes || '',
+      t.citations.filter(Boolean).length ? `- **Citas:** ${t.citations.filter(Boolean).join(', ')}` : '',
+      t.applications.filter(Boolean).length ? `- **Aplicaciones:**\n${t.applications.filter(Boolean).map(a => `  - ${a}`).join('\n')}` : ''
+    ].filter(Boolean).join('\n')),
+    `\n## Cierre\n${s.closing || ''}`
+  ];
+  const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${(s.title || 'sermon').toLowerCase().replace(/\s+/g, '-')}.md`;
+  a.click();
+}
+
+function saveClientId() {
+  localStorage.setItem(CLIENT_KEY, document.getElementById('clientIdInput').value.trim());
+}
+
+function connectDrive() {
+  const clientId = document.getElementById('clientIdInput').value.trim();
+  if (!clientId) return alert('Primero pega un Google OAuth Client ID.');
+  const tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: clientId,
+    scope: 'https://www.googleapis.com/auth/drive.file',
+    callback: (resp) => {
+      if (resp.access_token) {
+        accessToken = resp.access_token;
+        document.getElementById('driveStatus').textContent = 'Conectado a Google Drive';
+      }
+    }
+  });
+  tokenClient.requestAccessToken();
+}
+
+async function getOrCreateFolder() {
+  const q = encodeURIComponent(`name='${FOLDER_NAME}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+  const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}`, {
+    headers: { Authorization: `Bearer ${accessToken}` }
+  });
+  const data = await res.json();
+  if (data.files && data.files.length) return data.files[0].id;
+  const createRes = await fetch('https://www.googleapis.com/drive/v3/files', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: FOLDER_NAME, mimeType: 'application/vnd.google-apps.folder' })
+  });
+  const created = await createRes.json();
+  return created.id;
+}
+
+async function uploadToDrive() {
+  if (!accessToken) return alert('Conecta Google Drive primero.');
+  const folderId = await getOrCreateFolder();
+  const s = currentSermon();
+  const metadata = { name: `${s.title || 'sermon'}-${s.id}.json`, parents: [folderId] };
+  const form = new FormData();
+  form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+  form.append('file', new Blob([JSON.stringify(s, null, 2)], { type: 'application/json' }));
+  await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${accessToken}` },
+    body: form
+  });
+  document.getElementById('driveStatus').textContent = 'Subido a Drive: ' + metadata.name;
+}
+
+async function loadFromDrive() {
+  if (!accessToken) return alert('Conecta Google Drive primero.');
+  const folderId = await getOrCreateFolder();
+  const q = encodeURIComponent(`'${folderId}' in parents and trashed=false`);
+  const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`, {
+    headers: { Authorization: `Bearer ${accessToken}` }
+  });
+  const data = await res.json();
+  if (!data.files || !data.files.length) return alert('No hay sermones en la carpeta de Drive.');
+  for (const f of data.files) {
+    const r = await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`, {
+      headers: { Authorization: `Bearer ${accessToken}` }
+    });
+    const sermon = await r.json();
+    if (sermon && sermon.id) {
+      const idx = state.sermons.findIndex(x => x.id === sermon.id);
+      if (idx >= 0) state.sermons[idx] = sermon;
+      else state.sermons.unshift(sermon);
+    }
+  }
+  persistLocal();
+  renderAll();
+  document.getElementById('driveStatus').textContent = `Cargados ${data.files.length} desde Drive`;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+function escapeAttr(str) { return escapeHtml(str).replace(/"/g, '&quot;'); }
+
+loadState();
+renderAll();
+</script>
+</body>
+</html>
