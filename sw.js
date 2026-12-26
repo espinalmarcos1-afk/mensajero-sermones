@@ -1,4 +1,4 @@
-const CACHE_NAME = "mensajero-sermones-v1";
+const CACHE_NAME = "mensajero-sermones-v2";
 const ASSETS = [
   "./",
   "./index.html",
