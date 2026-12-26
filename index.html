@@ -235,9 +235,67 @@
       color: #fff;
     }
 
+    .pulpito-view {
+      margin-top: 12px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #f8fafc;
+      line-height: 1.65;
+    }
+
+    .pulpito-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pulpito-marca {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f6d37a;
+    }
+
+    .pulpito-fecha {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .pulpito-base {
+      color: #e2e8f0;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+    }
+
+    .pulpito-sec {
+      margin-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 10px;
+    }
+
+    .pulpito-sec h3 {
+      margin: 0 0 6px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: #f6d37a;
+    }
+
+    .pulpito-sec p {
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
     body.pulpito .sidebar,
     body.pulpito .hero,
-    body.pulpito .editor-controls {
+    body.pulpito .editor-controls,
+    body.pulpito .editor-fields {
       display: none;
     }
 
@@ -251,57 +309,34 @@
       align-items: center;
     }
 
-    body.pulpito textarea,
-    body.pulpito input {
-      border-color: transparent;
-      background: transparent;
-      padding-left: 0;
-      font-size: 1.08rem;
+    @media print {
+      .sidebar,
+      .hero,
+      .actions,
+      .pulpito-banner,
+      .editor-controls,
+      .editor-fields,
+      .no-print,
+      button {
+        display: none !important;
+      }
+      body,
+      main,
+      .panel,
+      .grid {
+        display: block !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .pulpito-view {
+        display: block !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+      }
     }
-
-  body.pulpito main,
-body.pulpito .panel,
-body.pulpito .grid,
-body.pulpito .pulpito-banner {
-  display: block;
-}
-
-body.pulpito .pulpito-banner {
-  display: flex;
-}
-
-body.pulpito textarea,
-body.pulpito input {
-  color: inherit;
-  resize: none;
-}
-
-@media print {
-  .sidebar,
-  .hero,
-  .actions,
-  .pulpito-banner,
-  .editor-controls,
-  .no-print,
-  button {
-    display: none !important;
-  }
-  body,
-  main,
-  .panel,
-  .grid,
-  textarea,
-  input {
-    display: block !important;
-    background: #ffffff !important;
-    color: #000000 !important;
-    border: none !important;
-    box-shadow: none !important;
-    overflow: visible !important;
-    height: auto !important;
-  }
-}
-
   </style>
 </head>
 <body>
@@ -309,12 +344,11 @@ body.pulpito input {
     <header class="hero">
       <img src="logo.png" alt="Logo El Mensajero de Dios" />
       <h1>El Mensajero de Dios</h1>
-            <p>Biblia · Historia · Teología · Vida Cristiana</p>
+      <p>Biblia · Historia · Teología · Vida Cristiana</p>
       <a class="yt-btn" href="https://youtube.com/@espinalmarcos1?si=cNZ2VzGSkObokmQb" target="_blank" rel="noopener noreferrer">
         <span aria-hidden="true">▶</span> Ver canal en YouTube
       </a>
-
-    
+    </header>
 
     <main class="grid">
       <aside class="panel sidebar">
@@ -357,29 +391,42 @@ body.pulpito input {
           <button class="danger" id="btnEliminar" type="button">Eliminar</button>
         </div>
 
-        <label for="tema">Tema</label>
-        <input id="tema" type="text" placeholder="Ej. La gracia que transforma" />
+        <div id="vistaPulpito" class="pulpito-view" hidden></div>
 
-        <label for="base">Base bíblica</label>
-        <input id="base" type="text" placeholder="Ej. Efesios 2:8-9" />
+        <div class="editor-fields">
+          <label for="tema">Tema</label>
+          <input id="tema" type="text" placeholder="Ej. La gracia que transforma" />
 
-        <label for="introduccion">Introducción</label>
-        <textarea id="introduccion" placeholder="Contexto, gancho o historia breve..."></textarea>
+          <label for="base">Base bíblica</label>
+          <input id="base" type="text" placeholder="Ej. Efesios 2:8-9" />
 
-        <label for="desarrollo">Desarrollo / Puntos principales</label>
-        <textarea id="desarrollo" placeholder="1. Punto uno&#10;2. Punto dos&#10;3. Punto tres"></textarea>
+          <label for="introduccion">Introducción</label>
+          <textarea id="introduccion" placeholder="Contexto, gancho o historia breve..."></textarea>
 
-        <label for="aplicacion">Aplicación y llamado</label>
-        <textarea id="aplicacion" placeholder="Cómo vivir esta palabra esta semana..."></textarea>
+          <label for="desarrollo">Desarrollo / Puntos principales</label>
+          <textarea id="desarrollo" placeholder="1. Punto uno&#10;2. Punto dos&#10;3. Punto tres"></textarea>
 
-        <label for="notas">Notas personales</label>
-        <textarea id="notas" placeholder="Ilustraciones, referencias o recordatorios..."></textarea>
+          <label for="aplicacion">Aplicación y llamado</label>
+          <textarea id="aplicacion" placeholder="Cómo vivir esta palabra esta semana..."></textarea>
+
+          <label for="notas">Notas personales</label>
+          <textarea id="notas" placeholder="Ilustraciones, referencias o recordatorios..."></textarea>
+        </div>
       </section>
     </main>
   </div>
 
   <script>
     const STORAGE_KEY = "mensajero_sermones_privados_v1";
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     function crearSermonVacio() {
       return {
@@ -459,14 +506,6 @@ body.pulpito input {
       document.getElementById("desarrollo").value = s.desarrollo || "";
       document.getElementById("aplicacion").value = s.aplicacion || "";
       document.getElementById("notas").value = s.notas || "";
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     ["tema", "base", "introduccion", "desarrollo", "aplicacion", "notas"].forEach((campo) => {
@@ -577,68 +616,59 @@ body.pulpito input {
         renderLista();
       } catch (err) {
         alert("No se pudo importar el JSON. Verifica el archivo.");
- } finally {
-    e.target.value = "";
-  })
+      } finally {
+        e.target.value = "";
+      }
+    });
 
+    function renderVistaPulpito() {
+      const s = typeof getActivo === "function" ? getActivo() : null;
+      const vista = document.getElementById("vistaPulpito");
+      if (!s || !vista) return;
 
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
+      const fechaTexto = new Date().toLocaleDateString("es-DO", {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      });
 
-function renderVistaPulpito() {
-  const s = typeof getActivo === "function" ? getActivo() : null;
-  const vista = document.getElementById("vistaPulpito");
-  if (!s || !vista) return;
+      const seccion = (titulo, valor) => `
+        <section class="pulpito-sec">
+          <h3>${titulo}</h3>
+          <p>${escapeHtml(valor || "—")}</p>
+        </section>
+      `;
 
-  const fechaTexto = new Date().toLocaleDateString("es-DO", {
-    year: "numeric",
-    month: "short",
-    day: "numeric"
-  });
+      vista.innerHTML = `
+        <header class="pulpito-header">
+          <span class="pulpito-marca">Mensajeros de Dios</span>
+          <span class="pulpito-fecha">${escapeHtml(fechaTexto)}</span>
+        </header>
+        <h2>${escapeHtml(s.tema || "Sin tema")}</h2>
+        <div class="pulpito-base">Base bíblica: ${escapeHtml(s.base || "Sin base")}</div>
+        ${seccion("Introducción", s.introduccion)}
+        ${seccion("Desarrollo / Puntos principales", s.desarrollo)}
+        ${seccion("Aplicación y llamado", s.aplicacion)}
+        ${seccion("Notas personales", s.notas)}
+      `;
+    }
 
-  const seccion = (titulo, valor) => `
-    <section class="pulpito-sec">
-      <h3>${titulo}</h3>
-      <p>${escapeHtml(valor || "—")}</p>
-    </section>
-  `;
+    function abrirVentanaImpresion() {
+      renderVistaPulpito();
+      const vista = document.getElementById("vistaPulpito");
+      const w = window.open("", "_blank", "width=800,height=900");
 
-  vista.innerHTML = `
-    <header class="pulpito-header">
-      <span class="pulpito-marca">Mensajeros de Dios</span>
-      <span class="pulpito-fecha">${escapeHtml(fechaTexto)}</span>
-    </header>
-    <h2>${escapeHtml(s.tema || "Sin tema")}</h2>
-    <div class="pulpito-base">Base bíblica: ${escapeHtml(s.base || "Sin base")}</div>
-    ${seccion("Introducción", s.introduccion)}
-    ${seccion("Desarrollo / Puntos principales", s.desarrollo)}
-    ${seccion("Aplicación y llamado", s.aplicacion)}
-    ${seccion("Notas personales", s.notas)}
-  `;
-}
+      if (!w) {
+        const prevHidden = vista ? vista.hidden : true;
+        if (vista) vista.hidden = false;
+        window.scrollTo(0, 0);
+        window.print();
+        if (vista) vista.hidden = prevHidden;
+        return;
+      }
 
-function abrirVentanaImpresion() {
-  renderVistaPulpito();
-  const vista = document.getElementById("vistaPulpito");
-  const w = window.open("", "_blank", "width=800,height=900");
-
-  if (!w) {
-    const prevHidden = vista ? vista.hidden : true;
-    if (vista) vista.hidden = false;
-    window.scrollTo(0, 0);
-    window.print();
-    if (vista) vista.hidden = prevHidden;
-    return;
-  }
-
-  w.document.open();
-  w.document.write(`<!doctype html>
+      w.document.open();
+      w.document.write(`<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -657,31 +687,30 @@ function abrirVentanaImpresion() {
 </head>
 <body>${vista ? vista.innerHTML : ""}</body>
 </html>`);
-  w.document.close();
-  w.focus();
-  setTimeout(() => {
-    w.print();
-  }, 250);
-}
+      w.document.close();
+      w.focus();
+      setTimeout(() => {
+        w.print();
+      }, 250);
+    }
 
-document.getElementById("btnImprimir")?.addEventListener("click", () => {
-  abrirVentanaImpresion();
-});
+    document.getElementById("btnImprimir")?.addEventListener("click", () => {
+      abrirVentanaImpresion();
+    });
 
-document.getElementById("btnPulpito")?.addEventListener("click", () => {
-  renderVistaPulpito();
-  const vista = document.getElementById("vistaPulpito");
-  if (vista) vista.hidden = false;
-  document.body.classList.add("pulpito");
-  window.scrollTo(0, 0);
-});
+    document.getElementById("btnPulpito")?.addEventListener("click", () => {
+      renderVistaPulpito();
+      const vista = document.getElementById("vistaPulpito");
+      if (vista) vista.hidden = false;
+      document.body.classList.add("pulpito");
+      window.scrollTo(0, 0);
+    });
 
-document.getElementById("btnSalirPulpito")?.addEventListener("click", () => {
-  const vista = document.getElementById("vistaPulpito");
-  if (vista) vista.hidden = true;
-  document.body.classList.remove("pulpito");
-});
-
+    document.getElementById("btnSalirPulpito")?.addEventListener("click", () => {
+      const vista = document.getElementById("vistaPulpito");
+      if (vista) vista.hidden = true;
+      document.body.classList.remove("pulpito");
+    });
 
     document.getElementById("buscar").addEventListener("input", renderLista);
 
@@ -689,15 +718,13 @@ document.getElementById("btnSalirPulpito")?.addEventListener("click", () => {
     renderLista();
     guardarEstado();
 
-      if ("serviceWorker" in navigator) {
+    if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.getRegistrations().then((regs) => {
           regs.forEach((reg) => reg.unregister());
         }).catch(() => {});
       });
     }
-
   </script>
 </body>
 </html>
-
