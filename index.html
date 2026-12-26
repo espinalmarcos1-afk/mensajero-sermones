@@ -577,22 +577,111 @@ body.pulpito input {
         renderLista();
       } catch (err) {
         alert("No se pudo importar el JSON. Verifica el archivo.");
-      } finally {
-        e.target.value = "";
-      }
-    });
+ } finally {
+    e.target.value = "";
+  })
 
-    document.getElementById("btnImprimir").addEventListener("click", () => {
-  window.scrollTo(0, 0);
-  window.print();
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function renderVistaPulpito() {
+  const s = typeof getActivo === "function" ? getActivo() : null;
+  const vista = document.getElementById("vistaPulpito");
+  if (!s || !vista) return;
+
+  const fechaTexto = new Date().toLocaleDateString("es-DO", {
+    year: "numeric",
+    month: "short",
+    day: "numeric"
+  });
+
+  const seccion = (titulo, valor) => `
+    <section class="pulpito-sec">
+      <h3>${titulo}</h3>
+      <p>${escapeHtml(valor || "—")}</p>
+    </section>
+  `;
+
+  vista.innerHTML = `
+    <header class="pulpito-header">
+      <span class="pulpito-marca">Mensajeros de Dios</span>
+      <span class="pulpito-fecha">${escapeHtml(fechaTexto)}</span>
+    </header>
+    <h2>${escapeHtml(s.tema || "Sin tema")}</h2>
+    <div class="pulpito-base">Base bíblica: ${escapeHtml(s.base || "Sin base")}</div>
+    ${seccion("Introducción", s.introduccion)}
+    ${seccion("Desarrollo / Puntos principales", s.desarrollo)}
+    ${seccion("Aplicación y llamado", s.aplicacion)}
+    ${seccion("Notas personales", s.notas)}
+  `;
+}
+
+function abrirVentanaImpresion() {
+  renderVistaPulpito();
+  const vista = document.getElementById("vistaPulpito");
+  const w = window.open("", "_blank", "width=800,height=900");
+
+  if (!w) {
+    const prevHidden = vista ? vista.hidden : true;
+    if (vista) vista.hidden = false;
+    window.scrollTo(0, 0);
+    window.print();
+    if (vista) vista.hidden = prevHidden;
+    return;
+  }
+
+  w.document.open();
+  w.document.write(`<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Imprimir sermón</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; color: #0f172a; background: #fff; margin: 24px; line-height: 1.6; }
+    .pulpito-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #0f172a; padding-bottom: 10px; margin-bottom: 16px; }
+    .pulpito-marca { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #0f172a; }
+    .pulpito-fecha { font-size: 0.85rem; color: #475569; }
+    h2 { margin: 0 0 6px; font-size: 1.45rem; color: #0f172a; }
+    .pulpito-base { color: #334155; margin-bottom: 18px; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.04em; }
+    .pulpito-sec { margin-top: 16px; border-top: 1px solid #cbd5e1; padding-top: 10px; }
+    .pulpito-sec h3 { margin: 0 0 6px; font-size: 0.85rem; text-transform: uppercase; color: #0f172a; }
+    .pulpito-sec p { margin: 0; white-space: pre-wrap; }
+  </style>
+</head>
+<body>${vista ? vista.innerHTML : ""}</body>
+</html>`);
+  w.document.close();
+  w.focus();
+  setTimeout(() => {
+    w.print();
+  }, 250);
+}
+
+document.getElementById("btnImprimir")?.addEventListener("click", () => {
+  abrirVentanaImpresion();
 });
-document.getElementById("btnPulpito").addEventListener("click", () => {
+
+document.getElementById("btnPulpito")?.addEventListener("click", () => {
+  renderVistaPulpito();
+  const vista = document.getElementById("vistaPulpito");
+  if (vista) vista.hidden = false;
   document.body.classList.add("pulpito");
   window.scrollTo(0, 0);
 });
-document.getElementById("btnSalirPulpito").addEventListener("click", () => {
+
+document.getElementById("btnSalirPulpito")?.addEventListener("click", () => {
+  const vista = document.getElementById("vistaPulpito");
+  if (vista) vista.hidden = true;
   document.body.classList.remove("pulpito");
 });
+
 
     document.getElementById("buscar").addEventListener("input", renderLista);
 
