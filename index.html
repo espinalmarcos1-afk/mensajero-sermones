@@ -582,20 +582,32 @@ body.pulpito input {
       }
     });
 
-    document.getElementById("btnImprimir").addEventListener("click", () => window.print());
-    document.getElementById("btnPulpito").addEventListener("click", () => document.body.classList.add("pulpito"));
-    document.getElementById("btnSalirPulpito").addEventListener("click", () => document.body.classList.remove("pulpito"));
+    document.getElementById("btnImprimir").addEventListener("click", () => {
+  window.scrollTo(0, 0);
+  window.print();
+});
+document.getElementById("btnPulpito").addEventListener("click", () => {
+  document.body.classList.add("pulpito");
+  window.scrollTo(0, 0);
+});
+document.getElementById("btnSalirPulpito").addEventListener("click", () => {
+  document.body.classList.remove("pulpito");
+});
+
     document.getElementById("buscar").addEventListener("input", renderLista);
 
     cargarEditor();
     renderLista();
     guardarEstado();
 
-    if ("serviceWorker" in navigator) {
+      if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          regs.forEach((reg) => reg.unregister());
+        }).catch(() => {});
       });
     }
+
   </script>
 </body>
 </html>
