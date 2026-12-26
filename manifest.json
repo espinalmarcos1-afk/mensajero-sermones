@@ -20,16 +20,3 @@
     }
   ]
 }
-Verification: Guarda el commit y al abrir manifest.json en GitHub ves "name" y "description" en inglés.
-Restaura sw.js con sintaxis válida de Service Worker
-En GitHub · sw.js
-Abre sw.js, sustituye todo por el código en inglés del bloque anterior (CACHE_NAME, ASSETS, install, activate, fetch, caches.open, self.clients.claim()) y guarda el commit.
-Verification: No aparecen palabras como constante, cachés ni regresar en sw.js.
-Corrige las llamadas del script en index.html
-En GitHub · index.html
-En la sección <script> de index.html, cambia Almacenamiento local por localStorage, ventana por window, navegador por navigator, aMinúsculas por toLowerCase, cuerpo por document.body y Lista de clases por classList (y revisa que la etiqueta del manifest sea <link rel="manifest" href="./manifest.json">).
-Verification: El commit queda guardado en principal / main y el despliegue de GitHub Pages termina en verde.
-Vuelve a escanear la URL del sitio
-En PWABuilder
-Entra a pwabuilder.com, pega [https://espinalmarcos1-afk.github.io/mensajero-sermones/](https://espinalmarcos1-afk.github.io/mensajero-sermones/) y pulsa Start.
-Verification: Desaparece el error de Missing Name / description y se habilita el empaquetado para Android.
