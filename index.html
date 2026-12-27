@@ -301,6 +301,17 @@
       margin-bottom: 3px;
     }
 
+    .estructura-hint {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--soft);
+      border-left: 3px solid var(--gold);
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
     .meta-bar {
       display: flex;
       flex-wrap: wrap;
@@ -526,6 +537,7 @@
           <select id="filtroTipo" aria-label="Filtrar por tipo">
             <option value="todos">Tipo: Todos</option>
             <option value="expositivo">Expositivo</option>
+            <option value="invertido">Expositivo invertido</option>
             <option value="hilativo">Hilativo</option>
             <option value="tematico">Temático</option>
             <option value="discipulado">Discipulado</option>
@@ -578,7 +590,7 @@
 
         <div class="actions editor-controls">
           <button class="primary" id="btnPulpito" type="button">Modo Púlpito</button>
-          <button id="btnPlantilla" type="button">Plantilla expositiva</button>
+          <button id="btnPlantilla" type="button">Cargar plantilla</button>
           <button id="btnDuplicar" type="button">Duplicar</button>
           <button id="btnExportMd" type="button">Exportar .MD</button>
           <button id="btnImprimir" type="button">Imprimir / PDF</button>
@@ -597,6 +609,7 @@
               <label for="tipo">Tipo de mensaje</label>
               <select id="tipo">
                 <option value="expositivo">Expositivo</option>
+                <option value="invertido">Expositivo invertido</option>
                 <option value="hilativo">Hilativo</option>
                 <option value="tematico">Temático</option>
                 <option value="discipulado">Discipulado</option>
@@ -622,19 +635,21 @@
             <input id="tipoPersonalizado" type="text" placeholder="Ej. Devocional, apologética, evangelismo, boda..." />
           </div>
 
-          <label for="base">Base bíblica</label>
+          <div class="estructura-hint" id="guiaEstructura"></div>
+
+          <label for="base" id="lblBase">Base bíblica</label>
           <input id="base" type="text" placeholder="Ej. Efesios 2:8-9" />
 
-          <label for="introduccion">Introducción</label>
+          <label for="introduccion" id="lblIntro">Introducción</label>
           <textarea id="introduccion" placeholder="Contexto, gancho o historia breve..."></textarea>
 
-          <label for="desarrollo">Desarrollo / Puntos principales</label>
+          <label for="desarrollo" id="lblDesarrollo">Desarrollo / Puntos principales</label>
           <textarea id="desarrollo" placeholder="1. Punto uno&#10;2. Punto dos&#10;3. Punto tres"></textarea>
 
-          <label for="aplicacion">Aplicación y llamado</label>
+          <label for="aplicacion" id="lblAplicacion">Aplicación y llamado</label>
           <textarea id="aplicacion" placeholder="Cómo vivir esta palabra esta semana..."></textarea>
 
-          <label for="notas">Notas personales</label>
+          <label for="notas" id="lblNotas">Notas personales</label>
           <textarea id="notas" placeholder="Ilustraciones, referencias o recordatorios..."></textarea>
         </div>
       </section>
@@ -668,16 +683,207 @@
       }
     }
 
-    const LABELS_TIPO = {
-      expositivo: "Expositivo",
-      hilativo: "Hilativo",
-      tematico: "Temático",
-      discipulado: "Discipulado",
-      celulas: "Células",
-      estudio: "Estudio bíblico",
-      exhortacion: "Exhortación",
-      ensenanza: "Enseñanza",
-      otros: "Otros"
+    const ESTRUCTURAS_TIPO = {
+      expositivo: {
+        label: "Expositivo",
+        btnPlantilla: "Plantilla expositiva",
+        guia: "Estructura expositiva: parte del contexto y unidad del pasaje para explicar el texto con fidelidad.",
+        baseLabel: "Base bíblica principal",
+        basePh: "Ej. Efesios 2:1-10",
+        introLabel: "Contexto y unidad del pasaje",
+        introPh: "Autor, ocasión, contexto inmediato y propósito central del texto...",
+        desarrolloLabel: "Exposición del texto (divisiones)",
+        desarrolloPh: "1. División 1 (vv. ...)\n2. División 2 (vv. ...)\n3. División 3 (vv. ...)",
+        aplicacionLabel: "Aplicación y llamado",
+        aplicacionPh: "Cómo responde el creyente hoy a esta verdad del texto...",
+        notasLabel: "Notas e ilustraciones",
+        notasPh: "Palabras clave, paralelos o recordatorios...",
+        plantilla: {
+          introduccion: "Contexto histórico, ocasión del pasaje y proposición central.",
+          desarrollo: "1. Primera división del pasaje\n2. Segunda división del pasaje\n3. Culminación teológica del texto",
+          aplicacion: "Aplicación práctica y llamado a responder con fe."
+        }
+      },
+      invertido: {
+        label: "Expositivo invertido",
+        btnPlantilla: "Plantilla invertida",
+        guia: "Expositivo invertido: abre con un pasaje gancho, pero cimenta el mensaje en otro texto base.",
+        baseLabel: "Cimiento bíblico (texto donde se sostiene)",
+        basePh: "Ej. Romanos 8:28-30 (gancho en notas o apertura)",
+        introLabel: "Pasaje gancho / Apertura",
+        introPh: "Cita o escena inicial que despierta la pregunta antes de ir al cimiento...",
+        desarrolloLabel: "Cimiento bíblico y exposición",
+        desarrolloPh: "1. Lo que exige el texto gancho\n2. El cimiento en el pasaje base\n3. Convergencia doctrinal",
+        aplicacionLabel: "Aplicación y cierre",
+        aplicacionPh: "Cómo se ancla la vida del oyente en el cimiento...",
+        notasLabel: "Pasaje gancho y referencias",
+        notasPh: "Cita gancho exacta, notas cruzadas...",
+        plantilla: {
+          introduccion: "Pasaje gancho o pregunta inicial que crea tensión.",
+          desarrollo: "1. Tensión del pasaje inicial\n2. Cimiento en el pasaje base\n3. Síntesis que une ambos textos",
+          aplicacion: "Compromiso concreto basado en el texto cimiento."
+        }
+      },
+      hilativo: {
+        label: "Hilativo",
+        btnPlantilla: "Plantilla hilativa",
+        guia: "Hilativo: hila verso a verso o palabra a palabra para mostrar cómo se enlaza el pensamiento.",
+        baseLabel: "Tramo o hilo bíblico",
+        basePh: "Ej. Filipenses 2:5-11",
+        introLabel: "Hilo conductor",
+        introPh: "Qué palabra, frase o secuencia vas a hilar y por qué importa...",
+        desarrolloLabel: "Cadena verso a verso / palabra a palabra",
+        desarrolloPh: "• v. 5 — Palabra/idea clave\n• v. 6 — Eslabón siguiente\n• v. 7 — Remate del hilo",
+        aplicacionLabel: "Sentido acumulado y llamado",
+        aplicacionPh: "Qué pesa al terminar de hilar todo el tramo...",
+        notasLabel: "Conexiones léxicas y notas",
+        notasPh: "Términos repetidos, contrastes o transiciones...",
+        plantilla: {
+          introduccion: "Presentar el hilo conductor que une los versos o palabras.",
+          desarrollo: "• Eslabón 1 (verso/palabra)\n• Eslabón 2 (conexión)\n• Eslabón 3 (culminación del hilo)",
+          aplicacion: "Llamado final que recoge todo el recorrido."
+        }
+      },
+      tematico: {
+        label: "Temático",
+        btnPlantilla: "Plantilla temática",
+        guia: "Temático: define un tema bíblico y lo desarrolla en divisiones lógicas respaldadas por la Escritura.",
+        baseLabel: "Texto clave / Referencias",
+        basePh: "Ej. Salmo 23 · Juan 10",
+        introLabel: "Definición y proposición del tema",
+        introPh: "Qué es el tema, por qué importa hoy y tesis central...",
+        desarrolloLabel: "Divisiones lógicas del tema",
+        desarrolloPh: "I. Aspecto 1 del tema\nII. Aspecto 2 del tema\nIII. Aspecto 3 del tema",
+        aplicacionLabel: "Aplicación práctica",
+        aplicacionPh: "Pasos concretos para vivir el tema...",
+        notasLabel: "Citas de apoyo y notas",
+        notasPh: "Pasajes complementarios, definiciones...",
+        plantilla: {
+          introduccion: "Definición clara del tema y pregunta guía.",
+          desarrollo: "I. Naturaleza del tema\nII. Obstáculos o falsas ideas\nIII. Respuesta bíblica",
+          aplicacion: "Aplicación directa para la semana."
+        }
+      },
+      discipulado: {
+        label: "Discipulado",
+        btnPlantilla: "Plantilla discipulado",
+        guia: "Discipulado: estudio corto y formativo para nuevos creyentes, enfocado en fundamentos y hábitos.",
+        baseLabel: "Pasaje de formación",
+        basePh: "Ej. 2 Timoteo 3:16-17",
+        introLabel: "Fundamento breve",
+        introPh: "Por qué este paso es clave para quien comienza en la fe...",
+        desarrolloLabel: "Verdades formativas (paso a paso)",
+        desarrolloPh: "1. Qué creer (doctrina sencilla)\n2. Qué evitar (confusiones comunes)\n3. Cómo crecer",
+        aplicacionLabel: "Práctica diaria / Hábito",
+        aplicacionPh: "Ejercicio sencillo para hacer esta semana...",
+        notasLabel: "Preguntas de diálogo",
+        notasPh: "Preguntas para conversar con el nuevo creyente...",
+        plantilla: {
+          introduccion: "Marco sencillo para quien da sus primeros pasos en Cristo.",
+          desarrollo: "1. Verdad base\n2. Cómo se ve en la vida diaria\n3. Promesa que sostiene",
+          aplicacion: "Hábito concreto para practicar esta semana."
+        }
+      },
+      celulas: {
+        label: "Células",
+        btnPlantilla: "Plantilla de célula",
+        guia: "Células: estudio rápido para no creyentes, centrado en verdades claras de salvación sin tecnicismos.",
+        baseLabel: "Texto de evangelio",
+        basePh: "Ej. Juan 3:16 · Romanos 5:8",
+        introLabel: "Gancho / Apertura rápida",
+        introPh: "Situación cotidiana o pregunta cercana para romper el hielo...",
+        desarrolloLabel: "Verdad de salvación",
+        desarrolloPh: "1. Nuestra condición y necesidad\n2. Lo que Dios hizo en Cristo\n3. El regalo de la gracia",
+        aplicacionLabel: "Respuesta e invitación",
+        aplicacionPh: "Invitación clara a confiar en Jesús y oración breve...",
+        notasLabel: "Notas de conversación",
+        notasPh: "Objeciones frecuentes, testimonios cortos...",
+        plantilla: {
+          introduccion: "Gancho breve conectado con una necesidad real de la mesa.",
+          desarrollo: "1. El problema real\n2. La provisión de Dios en Cristo\n3. La salvación por gracia",
+          aplicacion: "Invitación sencilla a responder a Cristo y orar."
+        }
+      },
+      estudio: {
+        label: "Estudio bíblico",
+        btnPlantilla: "Plantilla de estudio",
+        guia: "Estudio bíblico: varias citas organizadas para reforzar y comprobar una verdad central.",
+        baseLabel: "Verdad central / Citas eje",
+        basePh: "Ej. Justificación por fe (Rom 3–5)",
+        introLabel: "Enunciado de la verdad central",
+        introPh: "Cuál es la doctrina o verdad que se va a demostrar...",
+        desarrolloLabel: "Citas que refuerzan la verdad",
+        desarrolloPh: "• Cita A: ...\n• Cita B: ...\n• Cita C: ...",
+        aplicacionLabel: "Síntesis doctrinal y aplicación",
+        aplicacionPh: "Conclusión ordenada del estudio...",
+        notasLabel: "Cuadro comparativo / Notas",
+        notasPh: "Contexto de cada cita para no sacarlas de su lugar...",
+        plantilla: {
+          introduccion: "Definir la verdad central del estudio.",
+          desarrollo: "• Cita 1: aporte al cuadro\n• Cita 2: confirmación\n• Cita 3: alcance práctico",
+          aplicacion: "Resumen doctrinal y pregunta de repaso."
+        }
+      },
+      exhortacion: {
+        label: "Exhortación",
+        btnPlantilla: "Plantilla exhortación",
+        guia: "Exhortación: mensaje breve y directo que hace un llamado urgente a la conciencia.",
+        baseLabel: "Texto de llamado",
+        basePh: "Ej. Hebreos 3:12-13",
+        introLabel: "Motivo y urgencia",
+        introPh: "Qué señal o realidad exige hablar sin rodeos hoy...",
+        desarrolloLabel: "Llamado a la conciencia",
+        desarrolloPh: "1. Confrontación honesta\n2. Riesgo de endurecerse\n3. Camino de vuelta",
+        aplicacionLabel: "Decisión inmediata",
+        aplicacionPh: "Qué hay que soltar, confesar o corregir hoy...",
+        notasLabel: "Notas breves",
+        notasPh: "Recordatorios de tono: firmeza con gracia...",
+        plantilla: {
+          introduccion: "Motivo breve que enfoca la atención de inmediato.",
+          desarrollo: "1. Lo que la conciencia no debe ignorar\n2. El llamado claro de Dios",
+          aplicacion: "Decisión concreta y oración de entrega."
+        }
+      },
+      ensenanza: {
+        label: "Enseñanza",
+        btnPlantilla: "Plantilla de enseñanza",
+        guia: "Enseñanza: ponencia estructurada sobre un texto, con tesis, exégesis e implicaciones.",
+        baseLabel: "Texto de la ponencia",
+        basePh: "Ej. Colosenses 1:15-20",
+        introLabel: "Tesis y marco de la ponencia",
+        introPh: "Tesis principal, alcance del estudio y estructura...",
+        desarrolloLabel: "Exégesis y argumentos del texto",
+        desarrolloPh: "1. Argumento / estructura literaria\n2. Conceptos clave del texto\n3. Implicación teológica",
+        aplicacionLabel: "Implicaciones para la iglesia",
+        aplicacionPh: "Cómo transforma esta ponencia la enseñanza y práctica...",
+        notasLabel: "Bibliografía y notas",
+        notasPh: "Comentarios, términos, objeciones...",
+        plantilla: {
+          introduccion: "Tesis de la ponencia y delimitación del texto.",
+          desarrollo: "1. Análisis del pasaje\n2. Argumento central\n3. Implicaciones teológicas",
+          aplicacion: "Síntesis para transmitir con claridad."
+        }
+      },
+      otros: {
+        label: "Otros",
+        btnPlantilla: "Plantilla base",
+        guia: "Formato libre: conserva el respaldo y el modo púlpito adaptando los bloques a tu ocasión.",
+        baseLabel: "Base bíblica / Referencia",
+        basePh: "Ej. Salmo 121",
+        introLabel: "Apertura",
+        introPh: "Motivo o contexto del mensaje...",
+        desarrolloLabel: "Cuerpo del mensaje",
+        desarrolloPh: "Puntos o notas principales...",
+        aplicacionLabel: "Cierre y llamado",
+        aplicacionPh: "Conclusión y oración...",
+        notasLabel: "Notas personales",
+        notasPh: "Detalles adicionales...",
+        plantilla: {
+          introduccion: "Contexto breve de la ocasión.",
+          desarrollo: "1. Idea principal\n2. Desarrollo",
+          aplicacion: "Cierre y oración."
+        }
+      }
     };
 
     const LABELS_ESTADO = {
@@ -706,13 +912,17 @@
         .replace(/'/g, "&#39;");
     }
 
+    function obtenerEstructura(tipo) {
+      return ESTRUCTURAS_TIPO[tipo] || ESTRUCTURAS_TIPO.expositivo;
+    }
+
     function etiquetaTipo(s) {
       const t = s.tipo || "expositivo";
       if (t === "otros") {
         const custom = (s.tipoPersonalizado || "").trim();
         return custom ? `Otros · ${custom}` : "Otros";
       }
-      return LABELS_TIPO[t] || t;
+      return obtenerEstructura(t).label;
     }
 
     function crearSermonVacio() {
@@ -799,9 +1009,26 @@
         palabras ? `${palabras} palabras · ~${minutos} min` : "0 palabras · ~0 min";
     }
 
-    function sincronizarCampoOtros() {
-      const tipo = document.getElementById("tipo").value;
+    function aplicarEstructuraUI(tipo) {
+      const cfg = obtenerEstructura(tipo);
       document.getElementById("wrapTipoPersonalizado").hidden = tipo !== "otros";
+      document.getElementById("guiaEstructura").textContent = cfg.guia;
+      document.getElementById("btnPlantilla").textContent = cfg.btnPlantilla;
+
+      document.getElementById("lblBase").textContent = cfg.baseLabel;
+      document.getElementById("base").placeholder = cfg.basePh;
+
+      document.getElementById("lblIntro").textContent = cfg.introLabel;
+      document.getElementById("introduccion").placeholder = cfg.introPh;
+
+      document.getElementById("lblDesarrollo").textContent = cfg.desarrolloLabel;
+      document.getElementById("desarrollo").placeholder = cfg.desarrolloPh;
+
+      document.getElementById("lblAplicacion").textContent = cfg.aplicacionLabel;
+      document.getElementById("aplicacion").placeholder = cfg.aplicacionPh;
+
+      document.getElementById("lblNotas").textContent = cfg.notasLabel;
+      document.getElementById("notas").placeholder = cfg.notasPh;
     }
 
     function renderLista() {
@@ -855,7 +1082,7 @@
       document.getElementById("desarrollo").value = s.desarrollo || "";
       document.getElementById("aplicacion").value = s.aplicacion || "";
       document.getElementById("notas").value = s.notas || "";
-      sincronizarCampoOtros();
+      aplicarEstructuraUI(s.tipo || "expositivo");
       actualizarMetricas();
     }
 
@@ -866,7 +1093,7 @@
         const s = getActivo();
         s[campo] = e.target.value;
         s.actualizado = new Date().toISOString();
-        if (campo === "tipo") sincronizarCampoOtros();
+        if (campo === "tipo") aplicarEstructuraUI(e.target.value);
         persistir(true);
         if (["tema", "tipo", "tipoPersonalizado", "estadoMsg", "base"].includes(campo)) {
           renderLista();
@@ -886,16 +1113,17 @@
 
     document.getElementById("btnPlantilla").addEventListener("click", () => {
       const s = getActivo();
-      if (!s.introduccion && !s.desarrollo && !s.aplicacion) {
-        s.introduccion = "Contexto histórico del pasaje y pregunta central.";
-        s.desarrollo = "1. Verdad principal del texto\n2. Tensión o contraste en el pasaje\n3. Obra de Cristo / Gracia";
-        s.aplicacion = "Acción concreta para esta semana y oración final.";
-        s.actualizado = new Date().toISOString();
-        persistir(true);
-        cargarEditor();
-      } else {
-        alert("El mensaje ya tiene contenido. Usa '+ Nuevo' si quieres partir de una plantilla limpia.");
+      const cfg = obtenerEstructura(s.tipo || "expositivo");
+      const tieneContenido = Boolean(s.introduccion || s.desarrollo || s.aplicacion);
+      if (tieneContenido && !confirm("¿Reemplazar el contenido actual por la plantilla de " + cfg.label + "?")) {
+        return;
       }
+      s.introduccion = cfg.plantilla.introduccion;
+      s.desarrollo = cfg.plantilla.desarrollo;
+      s.aplicacion = cfg.plantilla.aplicacion;
+      s.actualizado = new Date().toISOString();
+      persistir(true);
+      cargarEditor();
     });
 
     document.getElementById("btnNuevo").addEventListener("click", () => {
@@ -938,14 +1166,15 @@
 
     document.getElementById("btnExportMd").addEventListener("click", () => {
       const s = getActivo();
+      const cfg = obtenerEstructura(s.tipo || "expositivo");
       const md = [
         `# ${s.tema || "Mensaje"}`,
         `**Tipo:** ${etiquetaTipo(s)} · **Estado:** ${LABELS_ESTADO[s.estadoMsg] || "Borrador"}`,
-        `**Base bíblica:** ${s.base || ""}`,
-        `## Introducción\n${s.introduccion || ""}`,
-        `## Desarrollo\n${s.desarrollo || ""}`,
-        `## Aplicación\n${s.aplicacion || ""}`,
-        `## Notas\n${s.notas || ""}`
+        `**${cfg.baseLabel}:** ${s.base || ""}`,
+        `## ${cfg.introLabel}\n${s.introduccion || ""}`,
+        `## ${cfg.desarrolloLabel}\n${s.desarrollo || ""}`,
+        `## ${cfg.aplicacionLabel}\n${s.aplicacion || ""}`,
+        `## ${cfg.notasLabel}\n${s.notas || ""}`
       ].join("\n\n");
 
       const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
@@ -1013,6 +1242,7 @@
       const vista = document.getElementById("vistaPulpito");
       if (!s || !vista) return;
 
+      const cfg = obtenerEstructura(s.tipo || "expositivo");
       const fechaTexto = new Date().toLocaleDateString("es-DO", {
         year: "numeric",
         month: "short",
@@ -1021,7 +1251,7 @@
 
       const seccion = (titulo, valor) => `
         <section class="pulpito-sec">
-          <h3>${titulo}</h3>
+          <h3>${escapeHtml(titulo)}</h3>
           <p>${escapeHtml(valor || "—")}</p>
         </section>
       `;
@@ -1034,12 +1264,12 @@
         </header>
         <h2>${escapeHtml(s.tema || "Sin tema")}</h2>
         <div class="pulpito-base">
-          ${escapeHtml(etiquetaTipo(s))} · Base bíblica: ${escapeHtml(s.base || "Sin base")}
+          ${escapeHtml(etiquetaTipo(s))} · ${escapeHtml(cfg.baseLabel)}: ${escapeHtml(s.base || "Sin base")}
         </div>
-        ${seccion("Introducción", s.introduccion)}
-        ${seccion("Desarrollo / Puntos principales", s.desarrollo)}
-        ${seccion("Aplicación y llamado", s.aplicacion)}
-        ${seccion("Notas personales", s.notas)}
+        ${seccion(cfg.introLabel, s.introduccion)}
+        ${seccion(cfg.desarrolloLabel, s.desarrollo)}
+        ${seccion(cfg.aplicacionLabel, s.aplicacion)}
+        ${seccion(cfg.notasLabel, s.notas)}
       `;
     }
 
@@ -1164,4 +1394,3 @@
   </script>
 </body>
 </html>
-
