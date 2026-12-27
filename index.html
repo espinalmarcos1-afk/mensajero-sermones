@@ -30,7 +30,11 @@
     .hero img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; border: 1.5px solid rgba(197,160,89,.65); background: #fff; }
     .hero h1 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 1.45rem; }
     .hero p { margin: 3px 0 0; color: #dce3f0; font-size: .9rem; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .yt-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: var(--radius-sm); background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25); font-weight: 600; text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .install-btn { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .offline-banner { display: none; margin-bottom: 12px; padding: 10px 14px; border-radius: var(--radius-md); background: #fff4e5; color: #663c00; border: 1px solid #f0c987; font-size: .88rem; font-weight: 600; }
+    .offline-banner.visible { display: block; }
     .grid { display: grid; grid-template-columns: 335px 1fr; gap: 16px; align-items: start; }
     @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow); }
@@ -71,14 +75,20 @@
     .pulpito-sec p { margin: 0; white-space: pre-wrap; }
     .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; display: none; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--border); z-index: 30; user-select: none; }
     @media (max-width: 900px) { body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } .bottom-nav { display: grid; } }
-    body.pulpito .sidebar, body.pulpito .hero, body.pulpito .meta-bar, body.pulpito .editor-controls, body.pulpito .editor-fields, body.pulpito .bottom-nav { display: none; }
+    body.pulpito .sidebar, body.pulpito .hero, body.pulpito .offline-banner, body.pulpito .meta-bar, body.pulpito .editor-controls, body.pulpito .editor-fields, body.pulpito .bottom-nav { display: none; }
     body.pulpito .grid { grid-template-columns: 1fr; }
     body.pulpito .pulpito-banner { display: flex; justify-content: space-between; align-items: center; }
-    @media print { .sidebar, .hero, .meta-bar, .actions, .pulpito-banner, .editor-controls, .editor-fields, .bottom-nav, .no-print, button { display: none !important; } }
+    @media print {
+      body { background: #fff; color: #000; padding-bottom: 0; }
+      .panel { border: none; box-shadow: none; padding: 0; }
+      .sidebar, .hero, .offline-banner, .meta-bar, .actions, .pulpito-banner, .editor-controls, .editor-fields, .bottom-nav, .no-print, button { display: none !important; }
+      .pulpito-view { background: #fff !important; color: #000 !important; border: none !important; padding: 0 !important; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <div class="offline-banner" id="avisoOffline" role="status">Sin conexión: tus sermones siguen guardados en este equipo.</div>
     <header class="hero">
       <div class="hero-brand">
         <img src="logo.png" alt="Logo El Mensajero de Dios" />
@@ -87,7 +97,10 @@
           <p>Biblia · Historia · Teología · Vida Cristiana</p>
         </div>
       </div>
-      <a class="yt-btn" href="https://youtube.com/@espinalmarcos1?si=cNZ2VzGSkObokmQb" target="_blank" rel="noopener noreferrer">▶ Canal en YouTube</a>
+      <div class="hero-actions">
+        <button class="install-btn" id="btnInstalar" type="button" hidden>Instalar app</button>
+        <a class="yt-btn" href="https://youtube.com/@espinalmarcos1?si=cNZ2VzGSkObokmQb" target="_blank" rel="noopener noreferrer">▶ Canal en YouTube</a>
+      </div>
     </header>
 
     <main class="grid">
@@ -191,7 +204,7 @@
       otros: { label: "Otros", guia: "Formato libre.", ocultar: [], baseLabel: "Referencia", introLabel: "Apertura", desarrolloLabel: "Cuerpo", aplicacionLabel: "Cierre", notasLabel: "Notas", plantilla: { introduccion: "Base.", desarrollo: "1. Punto", aplicacion: "Fin." } }
     };
     const LABELS_ESTADO = { borrador: "Borrador", listo: "Listo", predicado: "Predicado" };
-    let filtroTipo = "todos", filtroEstado = "todos", tamPulpito = 20, temaIdx = 0, wakeLockSentinel = null;
+    let filtroTipo = "todos", filtroEstado = "todos", tamPulpito = 20, temaIdx = 0, wakeLockSentinel = null, deferredInstallPrompt = null;
     const temasPulpito = [{ cls: "", label: "Tema: Oscuro" }, { cls: "theme-sepia", label: "Tema: Sepia" }, { cls: "theme-light", label: "Tema: Claro" }];
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const leer = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -202,6 +215,9 @@
     const cfgTipo = (t) => ESTRUCTURAS_TIPO[t] || ESTRUCTURAS_TIPO.expositivo;
     const etiqTipo = (s) => (s.tipo === "otros" && s.tipoPersonalizado?.trim()) ? "Otros · " + s.tipoPersonalizado.trim() : cfgTipo(s.tipo).label;
 
+    function actualizarRed() {
+      avisoOffline.classList.toggle("visible", !navigator.onLine);
+    }
     function aplicarUI(tipo) {
       const c = cfgTipo(tipo), o = c.ocultar || [];
       guiaEstructura.textContent = c.guia; lblBase.textContent = c.baseLabel; lblIntro.textContent = c.introLabel;
@@ -277,9 +293,14 @@
     filtroEstado.onchange = (e) => { filtroEstado = e.target.value; renderLista(); };
     btnPlantilla.onclick = () => { const s = activo(), p = cfgTipo(s.tipo).plantilla||{}; s.introduccion ||= p.introduccion||""; s.desarrollo ||= p.desarrollo||""; s.aplicacion ||= p.aplicacion||""; cargarEditor(); guardar(); };
     btnDuplicar.onclick = () => { const c = { ...activo(), id: "s_"+Date.now()+"_"+Math.random().toString(36).slice(2,6), tema: (activo().tema||"Mensaje")+" (copia)", actualizado: new Date().toISOString() }; estado.sermones.unshift(c); estado.activoId = c.id; cargarEditor(); persistir(true); renderLista(); };
-    btnEliminar.onclick = () => { estado.sermones = estado.sermones.length>1 ? estado.sermones.filter((x)=>x.id!==estado.activoId) : [crearVacio()]; estado.activoId = estado.sermones[0].id; cargarEditor(); persistir(true); renderLista(); };
+    btnEliminar.onclick = () => {
+      const actual = activo();
+      if (!confirm(`¿Eliminar "${actual?.tema || "este mensaje"}"?`)) return;
+      estado.sermones = estado.sermones.length>1 ? estado.sermones.filter((x)=>x.id!==estado.activoId) : [crearVacio()];
+      estado.activoId = estado.sermones[0].id; cargarEditor(); persistir(true); renderLista();
+    };
     btnExportMd.onclick = () => { const s = activo(), c = cfgTipo(s.tipo); const md = `# ${s.tema}\n- Tipo: ${etiqTipo(s)}\n- ${c.baseLabel}: ${s.base}\n\n## ${c.introLabel}\n${s.introduccion}\n\n## ${c.desarrolloLabel}\n${s.desarrollo}\n\n## ${c.aplicacionLabel}\n${s.aplicacion}`; descargarBlob(md, "text/markdown", "sermon.md"); };
-    btnImprimir.onclick = () => window.print();
+    btnImprimir.onclick = () => { renderPulpito(); window.print(); };
     btnPulpito.onclick = () => { document.body.classList.add("pulpito"); vistaPulpito.hidden = false; vistaPulpito.style.setProperty("--pulpito-size", tamPulpito+"px"); renderPulpito(); };
     btnSalirPulpito.onclick = () => { document.body.classList.remove("pulpito"); vistaPulpito.hidden = true; };
     btnLetraMenos.onclick = () => { tamPulpito = Math.max(15, tamPulpito-2); vistaPulpito.style.setProperty("--pulpito-size", tamPulpito+"px"); };
@@ -287,9 +308,15 @@
     btnTemaPulpito.onclick = () => { temasPulpito.forEach((t)=>t.cls&&vistaPulpito.classList.remove(t.cls)); temaIdx=(temaIdx+1)%temasPulpito.length; const t=temasPulpito[temaIdx]; if(t.cls)vistaPulpito.classList.add(t.cls); btnTemaPulpito.textContent=t.label; };
     btnWakeLock.onclick = async () => { try { if (wakeLockSentinel) { await wakeLockSentinel.release(); wakeLockSentinel=null; btnWakeLock.textContent="Pantalla: Auto"; } else if ("wakeLock" in navigator) { wakeLockSentinel = await navigator.wakeLock.request("screen"); btnWakeLock.textContent="Pantalla: Activa"; } } catch {} };
     document.addEventListener("visibilitychange", () => { if (document.hidden && wakeLockSentinel) { wakeLockSentinel.release().catch(() => {}); wakeLockSentinel = null; btnWakeLock.textContent = "Pantalla: Auto"; } });
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; btnInstalar.hidden = false; });
+    btnInstalar.onclick = async () => { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice.catch(() => {}); deferredInstallPrompt = null; btnInstalar.hidden = true; };
+    window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; btnInstalar.hidden = true; });
+    window.addEventListener("online", actualizarRed);
+    window.addEventListener("offline", actualizarRed);
     if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
 
-    cargarEditor(); persistir(false); renderLista();
+    actualizarRed(); cargarEditor(); persistir(false); renderLista();
   </script>
 </body>
 </html>
+
