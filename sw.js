@@ -1,4 +1,4 @@
-const CACHE_NAME = "mensajero-sermones-v20261227-final";
+const CACHE_NAME = "mensajero-sermones-v20261227-2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -29,6 +29,8 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
+  const url = new URL(event.request.url);
+  const isSameOrigin = url.origin === self.location.origin;
   const isNavigation =
     event.request.mode === "navigate" ||
     (event.request.headers.get("accept") || "").includes("text/html");
@@ -37,14 +39,20 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
+          }
           return response;
         })
-        .catch(() => caches.match("./index.html").then((res) => res || caches.match("./")))
+        .catch(() =>
+          caches.match("./index.html").then((res) => res || caches.match("./"))
+        )
     );
     return;
   }
+
+  if (!isSameOrigin) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
@@ -59,3 +67,4 @@ self.addEventListener("fetch", (event) => {
     })
   );
 });
+
