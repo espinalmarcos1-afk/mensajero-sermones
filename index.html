@@ -640,6 +640,11 @@
           <label for="base" id="lblBase">Base bíblica</label>
           <input id="base" type="text" placeholder="Ej. Efesios 2:8-9" />
 
+          <div id="wrapGancho" hidden>
+            <label for="pasajeGancho">Pasaje gancho (apertura)</label>
+            <input id="pasajeGancho" type="text" placeholder="Ej. Lucas 15:11-32 (antes del cimiento)" />
+          </div>
+
           <label for="introduccion" id="lblIntro">Introducción</label>
           <textarea id="introduccion" placeholder="Contexto, gancho o historia breve..."></textarea>
 
@@ -688,6 +693,7 @@
         label: "Expositivo",
         btnPlantilla: "Plantilla expositiva",
         guia: "Estructura expositiva: parte del contexto y unidad del pasaje para explicar el texto con fidelidad.",
+        ocultar: [],
         baseLabel: "Base bíblica principal",
         basePh: "Ej. Efesios 2:1-10",
         introLabel: "Contexto y unidad del pasaje",
@@ -708,16 +714,17 @@
         label: "Expositivo invertido",
         btnPlantilla: "Plantilla invertida",
         guia: "Expositivo invertido: abre con un pasaje gancho, pero cimenta el mensaje en otro texto base.",
+        ocultar: [],
         baseLabel: "Cimiento bíblico (texto donde se sostiene)",
-        basePh: "Ej. Romanos 8:28-30 (gancho en notas o apertura)",
-        introLabel: "Pasaje gancho / Apertura",
-        introPh: "Cita o escena inicial que despierta la pregunta antes de ir al cimiento...",
+        basePh: "Ej. Romanos 8:28-30",
+        introLabel: "Gancho y transición al cimiento",
+        introPh: "Cómo conecta el pasaje gancho con el texto base...",
         desarrolloLabel: "Cimiento bíblico y exposición",
         desarrolloPh: "1. Lo que exige el texto gancho\n2. El cimiento en el pasaje base\n3. Convergencia doctrinal",
         aplicacionLabel: "Aplicación y cierre",
         aplicacionPh: "Cómo se ancla la vida del oyente en el cimiento...",
-        notasLabel: "Pasaje gancho y referencias",
-        notasPh: "Cita gancho exacta, notas cruzadas...",
+        notasLabel: "Referencias cruzadas y notas",
+        notasPh: "Notas de apoyo, paralelos...",
         plantilla: {
           introduccion: "Pasaje gancho o pregunta inicial que crea tensión.",
           desarrollo: "1. Tensión del pasaje inicial\n2. Cimiento en el pasaje base\n3. Síntesis que une ambos textos",
@@ -728,6 +735,7 @@
         label: "Hilativo",
         btnPlantilla: "Plantilla hilativa",
         guia: "Hilativo: hila verso a verso o palabra a palabra para mostrar cómo se enlaza el pensamiento.",
+        ocultar: [],
         baseLabel: "Tramo o hilo bíblico",
         basePh: "Ej. Filipenses 2:5-11",
         introLabel: "Hilo conductor",
@@ -748,6 +756,7 @@
         label: "Temático",
         btnPlantilla: "Plantilla temática",
         guia: "Temático: define un tema bíblico y lo desarrolla en divisiones lógicas respaldadas por la Escritura.",
+        ocultar: [],
         baseLabel: "Texto clave / Referencias",
         basePh: "Ej. Salmo 23 · Juan 10",
         introLabel: "Definición y proposición del tema",
@@ -768,6 +777,7 @@
         label: "Discipulado",
         btnPlantilla: "Plantilla discipulado",
         guia: "Discipulado: estudio corto y formativo para nuevos creyentes, enfocado en fundamentos y hábitos.",
+        ocultar: [],
         baseLabel: "Pasaje de formación",
         basePh: "Ej. 2 Timoteo 3:16-17",
         introLabel: "Fundamento breve",
@@ -788,6 +798,7 @@
         label: "Células",
         btnPlantilla: "Plantilla de célula",
         guia: "Células: estudio rápido para no creyentes, centrado en verdades claras de salvación sin tecnicismos.",
+        ocultar: ["notas"],
         baseLabel: "Texto de evangelio",
         basePh: "Ej. Juan 3:16 · Romanos 5:8",
         introLabel: "Gancho / Apertura rápida",
@@ -808,6 +819,7 @@
         label: "Estudio bíblico",
         btnPlantilla: "Plantilla de estudio",
         guia: "Estudio bíblico: varias citas organizadas para reforzar y comprobar una verdad central.",
+        ocultar: [],
         baseLabel: "Verdad central / Citas eje",
         basePh: "Ej. Justificación por fe (Rom 3–5)",
         introLabel: "Enunciado de la verdad central",
@@ -828,6 +840,7 @@
         label: "Exhortación",
         btnPlantilla: "Plantilla exhortación",
         guia: "Exhortación: mensaje breve y directo que hace un llamado urgente a la conciencia.",
+        ocultar: ["notas"],
         baseLabel: "Texto de llamado",
         basePh: "Ej. Hebreos 3:12-13",
         introLabel: "Motivo y urgencia",
@@ -848,6 +861,7 @@
         label: "Enseñanza",
         btnPlantilla: "Plantilla de enseñanza",
         guia: "Enseñanza: ponencia estructurada sobre un texto, con tesis, exégesis e implicaciones.",
+        ocultar: [],
         baseLabel: "Texto de la ponencia",
         basePh: "Ej. Colosenses 1:15-20",
         introLabel: "Tesis y marco de la ponencia",
@@ -868,6 +882,7 @@
         label: "Otros",
         btnPlantilla: "Plantilla base",
         guia: "Formato libre: conserva el respaldo y el modo púlpito adaptando los bloques a tu ocasión.",
+        ocultar: [],
         baseLabel: "Base bíblica / Referencia",
         basePh: "Ej. Salmo 121",
         introLabel: "Apertura",
@@ -933,6 +948,7 @@
         tipoPersonalizado: "",
         estadoMsg: "borrador",
         base: "Sin base",
+        pasajeGancho: "",
         introduccion: "",
         desarrollo: "",
         aplicacion: "",
@@ -952,6 +968,7 @@
                 tipo: "expositivo",
                 tipoPersonalizado: "",
                 estadoMsg: "borrador",
+                pasajeGancho: "",
                 ...(s || {})
               })),
               activoId: parsed.activoId || parsed.sermones[0].id
@@ -976,421 +993,4 @@
     }
 
     function actualizarEstadoRespaldo() {
-      const el = document.getElementById("estadoRespaldo");
-      const last = leerStorage(BACKUP_KEY);
-      if (!last) {
-        el.textContent = "Sugerencia: guarda una copia periódica.";
-        return;
-      }
-      const d = new Date(last);
-      if (Number.isNaN(d.getTime())) {
-        el.textContent = "Sugerencia: guarda una copia periódica.";
-        return;
-      }
-      const dias = Math.floor((Date.now() - d.getTime()) / (1000 * 60 * 60 * 24));
-      el.textContent = `Última copia: ${d.toLocaleDateString("es-DO")} (${dias === 0 ? "hoy" : "hace " + dias + " d"})`;
-    }
-
-    function getActivo() {
-      if (!Array.isArray(estado.sermones) || estado.sermones.length === 0) {
-        const inicial = crearSermonVacio();
-        estado.sermones = [inicial];
-        estado.activoId = inicial.id;
-      }
-      return estado.sermones.find((s) => s.id === estado.activoId) || estado.sermones[0];
-    }
-
-    function actualizarMetricas() {
-      const s = getActivo();
-      const texto = [s.introduccion, s.desarrollo, s.aplicacion, s.notas].join(" ").trim();
-      const palabras = texto ? texto.split(/\s+/).length : 0;
-      const minutos = Math.max(1, Math.round(palabras / 130));
-      document.getElementById("metricasLectura").textContent =
-        palabras ? `${palabras} palabras · ~${minutos} min` : "0 palabras · ~0 min";
-    }
-
-    function aplicarEstructuraUI(tipo) {
-      const cfg = obtenerEstructura(tipo);
-      document.getElementById("wrapTipoPersonalizado").hidden = tipo !== "otros";
-      document.getElementById("guiaEstructura").textContent = cfg.guia;
-      document.getElementById("btnPlantilla").textContent = cfg.btnPlantilla;
-
-      document.getElementById("lblBase").textContent = cfg.baseLabel;
-      document.getElementById("base").placeholder = cfg.basePh;
-
-      document.getElementById("lblIntro").textContent = cfg.introLabel;
-      document.getElementById("introduccion").placeholder = cfg.introPh;
-
-      document.getElementById("lblDesarrollo").textContent = cfg.desarrolloLabel;
-      document.getElementById("desarrollo").placeholder = cfg.desarrolloPh;
-
-      document.getElementById("lblAplicacion").textContent = cfg.aplicacionLabel;
-      document.getElementById("aplicacion").placeholder = cfg.aplicacionPh;
-
-      document.getElementById("lblNotas").textContent = cfg.notasLabel;
-      document.getElementById("notas").placeholder = cfg.notasPh;
-    }
-
-    function renderLista() {
-      const q = document.getElementById("buscar").value.trim().toLowerCase();
-      const cont = document.getElementById("listaSermones");
-      cont.innerHTML = "";
-
-      const filtrados = estado.sermones.filter((s) => {
-        const tipoLabel = etiquetaTipo(s).toLowerCase();
-        const matchTexto =
-          (s.tema || "").toLowerCase().includes(q) ||
-          (s.base || "").toLowerCase().includes(q) ||
-          tipoLabel.includes(q);
-        const matchTipo = filtroTipo === "todos" || (s.tipo || "expositivo") === filtroTipo;
-        const matchEstado = filtroEstado === "todos" || (s.estadoMsg || "borrador") === filtroEstado;
-        return matchTexto && matchTipo && matchEstado;
-      });
-
-      document.getElementById("contadorSermones").textContent = String(estado.sermones.length);
-
-      filtrados.forEach((s) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "item" + (s.id === estado.activoId ? " active" : "");
-        btn.innerHTML = `
-          <span class="item-title">${escapeHtml(s.tema || "Sin tema")}</span>
-          <span class="item-sub">${escapeHtml(s.base || "Sin base")}</span>
-          <div class="item-tags">
-            <span class="tag">${escapeHtml(etiquetaTipo(s))}</span>
-            <span class="tag">${escapeHtml(LABELS_ESTADO[s.estadoMsg] || "Borrador")}</span>
-          </div>
-        `;
-        btn.addEventListener("click", () => {
-          estado.activoId = s.id;
-          persistir(false);
-          cargarEditor();
-          renderLista();
-        });
-        cont.appendChild(btn);
-      });
-    }
-
-    function cargarEditor() {
-      const s = getActivo();
-      document.getElementById("tema").value = s.tema || "";
-      document.getElementById("tipo").value = s.tipo || "expositivo";
-      document.getElementById("tipoPersonalizado").value = s.tipoPersonalizado || "";
-      document.getElementById("estadoMsg").value = s.estadoMsg || "borrador";
-      document.getElementById("base").value = s.base || "";
-      document.getElementById("introduccion").value = s.introduccion || "";
-      document.getElementById("desarrollo").value = s.desarrollo || "";
-      document.getElementById("aplicacion").value = s.aplicacion || "";
-      document.getElementById("notas").value = s.notas || "";
-      aplicarEstructuraUI(s.tipo || "expositivo");
-      actualizarMetricas();
-    }
-
-    ["tema", "tipo", "tipoPersonalizado", "estadoMsg", "base", "introduccion", "desarrollo", "aplicacion", "notas"].forEach((campo) => {
-      const el = document.getElementById(campo);
-      const evento = (campo === "tipo" || campo === "estadoMsg") ? "change" : "input";
-      el.addEventListener(evento, (e) => {
-        const s = getActivo();
-        s[campo] = e.target.value;
-        s.actualizado = new Date().toISOString();
-        if (campo === "tipo") aplicarEstructuraUI(e.target.value);
-        persistir(true);
-        if (["tema", "tipo", "tipoPersonalizado", "estadoMsg", "base"].includes(campo)) {
-          renderLista();
-        }
-      });
-    });
-
-    document.getElementById("filtroTipo").addEventListener("change", (e) => {
-      filtroTipo = e.target.value;
-      renderLista();
-    });
-
-    document.getElementById("filtroEstado").addEventListener("change", (e) => {
-      filtroEstado = e.target.value;
-      renderLista();
-    });
-
-    document.getElementById("btnPlantilla").addEventListener("click", () => {
-      const s = getActivo();
-      const cfg = obtenerEstructura(s.tipo || "expositivo");
-      const tieneContenido = Boolean(s.introduccion || s.desarrollo || s.aplicacion);
-      if (tieneContenido && !confirm("¿Reemplazar el contenido actual por la plantilla de " + cfg.label + "?")) {
-        return;
-      }
-      s.introduccion = cfg.plantilla.introduccion;
-      s.desarrollo = cfg.plantilla.desarrollo;
-      s.aplicacion = cfg.plantilla.aplicacion;
-      s.actualizado = new Date().toISOString();
-      persistir(true);
-      cargarEditor();
-    });
-
-    document.getElementById("btnNuevo").addEventListener("click", () => {
-      const nuevo = crearSermonVacio();
-      estado.sermones.unshift(nuevo);
-      estado.activoId = nuevo.id;
-      persistir(true);
-      cargarEditor();
-      renderLista();
-    });
-
-    document.getElementById("btnDuplicar").addEventListener("click", () => {
-      const base = getActivo();
-      const copia = {
-        ...base,
-        id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-        tema: (base.tema || "Mensaje") + " (copia)",
-        actualizado: new Date().toISOString()
-      };
-      estado.sermones.unshift(copia);
-      estado.activoId = copia.id;
-      persistir(true);
-      cargarEditor();
-      renderLista();
-    });
-
-    document.getElementById("btnEliminar").addEventListener("click", () => {
-      if (!confirm("¿Eliminar este mensaje?")) return;
-      if (estado.sermones.length === 1) {
-        estado.sermones = [crearSermonVacio()];
-        estado.activoId = estado.sermones[0].id;
-      } else {
-        estado.sermones = estado.sermones.filter((s) => s.id !== estado.activoId);
-        estado.activoId = estado.sermones[0].id;
-      }
-      persistir(true);
-      cargarEditor();
-      renderLista();
-    });
-
-    document.getElementById("btnExportMd").addEventListener("click", () => {
-      const s = getActivo();
-      const cfg = obtenerEstructura(s.tipo || "expositivo");
-      const md = [
-        `# ${s.tema || "Mensaje"}`,
-        `**Tipo:** ${etiquetaTipo(s)} · **Estado:** ${LABELS_ESTADO[s.estadoMsg] || "Borrador"}`,
-        `**${cfg.baseLabel}:** ${s.base || ""}`,
-        `## ${cfg.introLabel}\n${s.introduccion || ""}`,
-        `## ${cfg.desarrolloLabel}\n${s.desarrollo || ""}`,
-        `## ${cfg.aplicacionLabel}\n${s.aplicacion || ""}`,
-        `## ${cfg.notasLabel}\n${s.notas || ""}`
-      ].join("\n\n");
-
-      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = (s.tema || "mensaje").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".md";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("btnExportJson").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(estado.sermones, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "respaldo-mensajero-sermones.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      escribirStorage(BACKUP_KEY, new Date().toISOString());
-      actualizarEstadoRespaldo();
-    });
-
-    document.getElementById("btnImportJson").addEventListener("click", () => {
-      document.getElementById("fileJson").click();
-    });
-
-    document.getElementById("fileJson").addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      try {
-        const text = await file.text();
-        const data = JSON.parse(text);
-        const lista = Array.isArray(data) ? data : (Array.isArray(data.sermones) ? data.sermones : null);
-        if (!lista || !lista.length) throw new Error("Formato inválido");
-
-        const normalizados = lista.map((item, i) => ({
-          id: item.id || ("imp_" + Date.now() + "_" + i),
-          tema: item.tema || "Mensaje importado",
-          tipo: item.tipo || "expositivo",
-          tipoPersonalizado: item.tipoPersonalizado || "",
-          estadoMsg: item.estadoMsg || "borrador",
-          base: item.base || "Sin base",
-          introduccion: item.introduccion || "",
-          desarrollo: item.desarrollo || "",
-          aplicacion: item.aplicacion || "",
-          notas: item.notas || "",
-          actualizado: new Date().toISOString()
-        }));
-
-        estado.sermones = normalizados.concat(estado.sermones);
-        estado.activoId = normalizados[0].id;
-        persistir(true);
-        cargarEditor();
-        renderLista();
-      } catch (err) {
-        alert("No se pudo restaurar el archivo. Verifica que sea una copia válida.");
-      } finally {
-        e.target.value = "";
-      }
-    });
-
-    function renderVistaPulpito() {
-      const s = getActivo();
-      const vista = document.getElementById("vistaPulpito");
-      if (!s || !vista) return;
-
-      const cfg = obtenerEstructura(s.tipo || "expositivo");
-      const fechaTexto = new Date().toLocaleDateString("es-DO", {
-        year: "numeric",
-        month: "short",
-        day: "numeric"
-      });
-
-      const seccion = (titulo, valor) => `
-        <section class="pulpito-sec">
-          <h3>${escapeHtml(titulo)}</h3>
-          <p>${escapeHtml(valor || "—")}</p>
-        </section>
-      `;
-
-      vista.style.setProperty("--pulpito-size", tamPulpito + "px");
-      vista.innerHTML = `
-        <header class="pulpito-header">
-          <span class="pulpito-marca">El Mensajero de Dios</span>
-          <span class="pulpito-fecha">${escapeHtml(fechaTexto)}</span>
-        </header>
-        <h2>${escapeHtml(s.tema || "Sin tema")}</h2>
-        <div class="pulpito-base">
-          ${escapeHtml(etiquetaTipo(s))} · ${escapeHtml(cfg.baseLabel)}: ${escapeHtml(s.base || "Sin base")}
-        </div>
-        ${seccion(cfg.introLabel, s.introduccion)}
-        ${seccion(cfg.desarrolloLabel, s.desarrollo)}
-        ${seccion(cfg.aplicacionLabel, s.aplicacion)}
-        ${seccion(cfg.notasLabel, s.notas)}
-      `;
-    }
-
-    async function toggleWakeLock() {
-      const btn = document.getElementById("btnWakeLock");
-      if (!("wakeLock" in navigator)) {
-        btn.textContent = "Pantalla: No sop.";
-        return;
-      }
-      try {
-        if (!wakeLockSentinel) {
-          wakeLockSentinel = await navigator.wakeLock.request("screen");
-          btn.textContent = "Pantalla: Activa";
-          wakeLockSentinel.addEventListener("release", () => {
-            wakeLockSentinel = null;
-            btn.textContent = "Pantalla: Auto";
-          });
-        } else {
-          await wakeLockSentinel.release();
-          wakeLockSentinel = null;
-          btn.textContent = "Pantalla: Auto";
-        }
-      } catch (e) {
-        btn.textContent = "Pantalla: Auto";
-      }
-    }
-
-    document.getElementById("btnLetraMenos").addEventListener("click", () => {
-      tamPulpito = Math.max(16, tamPulpito - 2);
-      renderVistaPulpito();
-    });
-
-    document.getElementById("btnLetraMas").addEventListener("click", () => {
-      tamPulpito = Math.min(34, tamPulpito + 2);
-      renderVistaPulpito();
-    });
-
-    document.getElementById("btnTemaPulpito").addEventListener("click", (e) => {
-      temaIdx = (temaIdx + 1) % temasPulpito.length;
-      const vista = document.getElementById("vistaPulpito");
-      vista.classList.remove("theme-sepia", "theme-light");
-      if (temasPulpito[temaIdx].cls) vista.classList.add(temasPulpito[temaIdx].cls);
-      e.target.textContent = temasPulpito[temaIdx].label;
-    });
-
-    document.getElementById("btnWakeLock").addEventListener("click", toggleWakeLock);
-
-    document.getElementById("btnImprimir").addEventListener("click", () => {
-      renderVistaPulpito();
-      const vista = document.getElementById("vistaPulpito");
-      const w = window.open("", "_blank", "width=800,height=900");
-      if (!w) {
-        const prevHidden = vista.hidden;
-        vista.hidden = false;
-        window.print();
-        vista.hidden = prevHidden;
-        return;
-      }
-      w.document.open();
-      w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Imprimir mensaje</title><style>body{font-family:system-ui,-apple-system,sans-serif;color:#0f172a;margin:24px;line-height:1.6}.pulpito-header{display:flex;justify-content:space-between;border-bottom:1.5px solid #0f172a;padding-bottom:10px;margin-bottom:16px}.pulpito-marca{font-weight:800;letter-spacing:.14em;text-transform:uppercase}.pulpito-base{color:#334155;margin-bottom:18px;text-transform:uppercase;font-size:.9rem}.pulpito-sec{margin-top:16px;border-top:1px solid #cbd5e1;padding-top:10px}.pulpito-sec h3{margin:0 0 6px;font-size:.85rem;text-transform:uppercase}.pulpito-sec p{margin:0;white-space:pre-wrap}</style></head><body>${vista.innerHTML}</body></html>`);
-      w.document.close();
-      w.focus();
-      setTimeout(() => w.print(), 250);
-    });
-
-    document.getElementById("btnPulpito").addEventListener("click", async () => {
-      renderVistaPulpito();
-      document.getElementById("vistaPulpito").hidden = false;
-      document.body.classList.add("pulpito");
-      window.scrollTo(0, 0);
-      if (!wakeLockSentinel) {
-        await toggleWakeLock();
-      }
-    });
-
-    document.getElementById("btnSalirPulpito").addEventListener("click", async () => {
-      document.getElementById("vistaPulpito").hidden = true;
-      document.body.classList.remove("pulpito");
-      if (wakeLockSentinel) {
-        try { await wakeLockSentinel.release(); } catch (e) {}
-        wakeLockSentinel = null;
-        document.getElementById("btnWakeLock").textContent = "Pantalla: Auto";
-      }
-    });
-
-    document.getElementById("buscar").addEventListener("input", renderLista);
-
-    document.getElementById("navInicio").addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-    document.getElementById("navNuevo").addEventListener("click", () => {
-      document.getElementById("btnNuevo").click();
-    });
-    document.getElementById("navRespaldo").addEventListener("click", () => {
-      document.getElementById("btnExportJson").click();
-    });
-
-    document.addEventListener("visibilitychange", async () => {
-      const enPulpito = document.body.classList.contains("pulpito");
-      if (document.visibilityState === "visible" && enPulpito && !wakeLockSentinel) {
-        await toggleWakeLock();
-      }
-    });
-
-    cargarEditor();
-    renderLista();
-    persistir(false);
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
-  </script>
-  <script>
-    window.addEventListener("error", function (e) {
-      alert("Error JS: " + e.message + " (línea " + e.lineno + ")");
-    });
-    window.addEventListener("unhandledrejection", function (e) {
-      alert("Error Promise: " + (e.reason && e.reason.message ? e.reason.message : e.reason));
-    });
-  </script>
-</body>
-</html>
+      const el = document
