@@ -1005,12 +1005,16 @@
         alert("No se pudo restaurar el archivo. Verifica que sea una copia válida.");
       } finally {
         e.target.value = "";
-      }
-    });
+      document.getElementById("btnPulpito").addEventListener("click", async () => {
+  renderVistaPulpito();
+  document.getElementById("vistaPulpito").hidden = false;
+  document.body.classList.add("pulpito");
+  window.scrollTo(0, 0);
 
-    function renderVistaPulpito() {
-      const s = getActivo();
-      const vista = document.getElementById("vistaPulpito");
+  if (!wakeLockSentinel) {
+    await toggleWakeLock();
+  }
+});
       if (!s || !vista) return;
 
       const fechaTexto = new Date().toLocaleDateString("es-DO", {
