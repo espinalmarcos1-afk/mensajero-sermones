@@ -1,4 +1,4 @@
-const CACHE_NAME = "mensajero-v2";
+const CACHE_NAME = "mensajero-v3";
 const ASSETS = [
   "./",
   "./index.html",
