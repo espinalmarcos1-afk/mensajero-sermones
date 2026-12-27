@@ -2,7 +2,7 @@
   "name": "El Mensajero de Dios – Taller de Sermones",
   "short_name": "Mensajero",
   "description": "Redacta, organiza, respalda y predica sermones, estudios bíblicos, discipulado y mensajes en Modo Púlpito.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
@@ -20,7 +20,8 @@
       "src": "./logo.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "maskable"
     }
   ]
 }
+
