@@ -204,11 +204,11 @@
       otros: { label: "Otros", guia: "Formato libre.", ocultar: [], baseLabel: "Referencia", introLabel: "Apertura", desarrolloLabel: "Cuerpo", aplicacionLabel: "Cierre", notasLabel: "Notas", plantilla: { introduccion: "Base.", desarrollo: "1. Punto", aplicacion: "Fin." } }
     };
     const LABELS_ESTADO = { borrador: "Borrador", listo: "Listo", predicado: "Predicado" };
-    let filtroTipo = "todos", filtroEstado = "todos", tamPulpito = 20, temaIdx = 0, wakeLockSentinel = null, deferredInstallPrompt = null;
+    let filtroTipo = "todos", filtroEstado = "todos", tamPulpito = 20, temaIdx = 0, wakeLockSentinel = null, deferredInstallPrompt = null, pushedPulpitoState = false, storageError = false;
     const temasPulpito = [{ cls: "", label: "Tema: Oscuro" }, { cls: "theme-sepia", label: "Tema: Sepia" }, { cls: "theme-light", label: "Tema: Claro" }];
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    const leer = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
-    const escribir = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+    const leer = (k) => { try { return localStorage.getItem(k); } catch { storageError = true; return null; } };
+    const escribir = (k, v) => { try { localStorage.setItem(k, v); storageError = false; return true; } catch { storageError = true; return false; } };
     const crearVacio = () => ({ id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2,6), tema: "Nuevo mensaje", tipo: "expositivo", tipoPersonalizado: "", estadoMsg: "borrador", base: "Sin base", pasajeGancho: "", introduccion: "", desarrollo: "", aplicacion: "", notas: "", actualizado: new Date().toISOString() });
     let estado = (() => { try { const p = JSON.parse(leer(STORAGE_KEY) || "null"); if (p?.sermones?.length) return { sermones: p.sermones, activoId: p.activoId || p.sermones[0].id }; } catch {} const s = crearVacio(); return { sermones: [s], activoId: s.id }; })();
     const activo = () => estado.sermones.find((x) => x.id === estado.activoId) || estado.sermones[0];
@@ -227,8 +227,14 @@
       wrapAplicacion.hidden = o.includes("aplicacion"); wrapNotas.hidden = o.includes("notas");
     }
     function persistir(hora = true) {
-      escribir(STORAGE_KEY, JSON.stringify(estado));
-      if (hora) estadoGuardado.textContent = "Guardado local · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const ok = escribir(STORAGE_KEY, JSON.stringify(estado));
+      if (hora) {
+        estadoGuardado.textContent = ok
+          ? "Guardado local · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+          : "Aviso: no se pudo guardar en el almacenamiento local";
+      } else if (storageError) {
+        estadoGuardado.textContent = "Aviso: almacenamiento local restringido o lleno";
+      }
       const s = activo(), txt = [s.tema,s.base,s.pasajeGancho,s.introduccion,s.desarrollo,s.aplicacion,s.notas].join(" ").trim();
       const w = txt ? txt.split(/\s+/).length : 0;
       metricasLectura.textContent = `${w} palabras · ~${Math.max(1, Math.round(w/130))} min`;
@@ -261,8 +267,30 @@
       document.getElementById("filtroTipo").value = "todos";
       document.getElementById("filtroEstado").value = "todos";
       buscar.value = "";
-      document.body.classList.remove("pulpito"); vistaPulpito.hidden = true;
+      salirPulpito(false);
       cargarEditor(); persistir(true); renderLista(); tema.focus();
+    }
+    function entrarPulpito() {
+      document.body.classList.add("pulpito");
+      vistaPulpito.hidden = false;
+      vistaPulpito.style.setProperty("--pulpito-size", tamPulpito+"px");
+      renderPulpito();
+      try {
+        if (!pushedPulpitoState) {
+          history.pushState({ pulpito: true }, "");
+          pushedPulpitoState = true;
+        }
+      } catch {}
+    }
+    function salirPulpito(syncHistory = true) {
+      document.body.classList.remove("pulpito");
+      vistaPulpito.hidden = true;
+      if (syncHistory && pushedPulpitoState) {
+        pushedPulpitoState = false;
+        try { history.back(); } catch {}
+      } else {
+        pushedPulpitoState = false;
+      }
     }
     function renderPulpito() {
       const s = activo(), c = cfgTipo(s.tipo), o = c.ocultar||[], secs = [];
@@ -280,12 +308,54 @@
       descargarBlob(JSON.stringify(estado, null, 2), "application/json", "sermones-respaldo.json");
       escribir(BACKUP_KEY, new Date().toISOString()); persistir(false);
     }
+    function normalizarSermon(raw, idx) {
+      const baseVacio = crearVacio();
+      const tipoVal = ESTRUCTURAS_TIPO[raw?.tipo] ? raw.tipo : "expositivo";
+      const estadoVal = LABELS_ESTADO[raw?.estadoMsg] ? raw.estadoMsg : "borrador";
+      return {
+        ...baseVacio,
+        id: typeof raw?.id === "string" && raw.id.trim() ? raw.id.trim() : `s_imp_${Date.now()}_${idx}`,
+        tema: typeof raw?.tema === "string" ? raw.tema : "Mensaje importado",
+        tipo: tipoVal,
+        tipoPersonalizado: typeof raw?.tipoPersonalizado === "string" ? raw.tipoPersonalizado : "",
+        estadoMsg: estadoVal,
+        base: typeof raw?.base === "string" ? raw.base : "Sin base",
+        pasajeGancho: typeof raw?.pasajeGancho === "string" ? raw.pasajeGancho : "",
+        introduccion: typeof raw?.introduccion === "string" ? raw.introduccion : "",
+        desarrollo: typeof raw?.desarrollo === "string" ? raw.desarrollo : "",
+        aplicacion: typeof raw?.aplicacion === "string" ? raw.aplicacion : "",
+        notas: typeof raw?.notas === "string" ? raw.notas : "",
+        actualizado: typeof raw?.actualizado === "string" ? raw.actualizado : new Date().toISOString()
+      };
+    }
 
     btnNuevo.onclick = navNuevo.onclick = nuevoSermon;
-    navInicio.onclick = () => { document.body.classList.remove("pulpito"); vistaPulpito.hidden = true; };
+    navInicio.onclick = () => salirPulpito(true);
     navRespaldo.onclick = btnExportJson.onclick = exportJson;
     btnImportJson.onclick = () => fileJson.click();
-    fileJson.onchange = (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (d?.sermones?.length) { estado = { sermones: d.sermones, activoId: d.activoId||d.sermones[0].id }; cargarEditor(); persistir(true); renderLista(); } } catch {} }; r.readAsText(f); e.target.value = ""; };
+    fileJson.onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(r.result);
+          if (!Array.isArray(d?.sermones) || !d.sermones.length) {
+            alert("El archivo no contiene una lista válida de sermones.");
+            return;
+          }
+          if (!confirm(`Restaurar ${d.sermones.length} sermón(es) reemplazará los datos actuales en este equipo. ¿Continuar?`)) return;
+          const normalizados = d.sermones.map(normalizarSermon);
+          const activoValido = normalizados.some((x) => x.id === d.activoId) ? d.activoId : normalizados[0].id;
+          estado = { sermones: normalizados, activoId: activoValido };
+          cargarEditor(); persistir(true); renderLista();
+        } catch {
+          alert("No se pudo leer la copia de seguridad JSON.");
+        }
+      };
+      r.readAsText(f);
+      e.target.value = "";
+    };
     [tema,estadoMsg,tipoPersonalizado,base,pasajeGancho,introduccion,desarrollo,aplicacion,notas].forEach((el) => el.oninput = el.onchange = guardar);
     tipo.onchange = () => { aplicarUI(tipo.value); guardar(); };
     buscar.oninput = renderLista;
@@ -301,8 +371,10 @@
     };
     btnExportMd.onclick = () => { const s = activo(), c = cfgTipo(s.tipo); const md = `# ${s.tema}\n- Tipo: ${etiqTipo(s)}\n- ${c.baseLabel}: ${s.base}\n\n## ${c.introLabel}\n${s.introduccion}\n\n## ${c.desarrolloLabel}\n${s.desarrollo}\n\n## ${c.aplicacionLabel}\n${s.aplicacion}`; descargarBlob(md, "text/markdown", "sermon.md"); };
     btnImprimir.onclick = () => { renderPulpito(); window.print(); };
-    btnPulpito.onclick = () => { document.body.classList.add("pulpito"); vistaPulpito.hidden = false; vistaPulpito.style.setProperty("--pulpito-size", tamPulpito+"px"); renderPulpito(); };
-    btnSalirPulpito.onclick = () => { document.body.classList.remove("pulpito"); vistaPulpito.hidden = true; };
+    btnPulpito.onclick = entrarPulpito;
+    btnSalirPulpito.onclick = () => salirPulpito(true);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("pulpito")) salirPulpito(true); });
+    window.addEventListener("popstate", () => { if (document.body.classList.contains("pulpito")) salirPulpito(false); });
     btnLetraMenos.onclick = () => { tamPulpito = Math.max(15, tamPulpito-2); vistaPulpito.style.setProperty("--pulpito-size", tamPulpito+"px"); };
     btnLetraMas.onclick = () => { tamPulpito = Math.min(34, tamPulpito+2); vistaPulpito.style.setProperty("--pulpito-size", tamPulpito+"px"); };
     btnTemaPulpito.onclick = () => { temasPulpito.forEach((t)=>t.cls&&vistaPulpito.classList.remove(t.cls)); temaIdx=(temaIdx+1)%temasPulpito.length; const t=temasPulpito[temaIdx]; if(t.cls)vistaPulpito.classList.add(t.cls); btnTemaPulpito.textContent=t.label; };
@@ -319,4 +391,3 @@
   </script>
 </body>
 </html>
-
