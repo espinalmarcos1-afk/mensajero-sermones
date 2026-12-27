@@ -5,99 +5,130 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>El Mensajero de Dios – Taller de Sermones</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0b2545" />
+  <meta name="theme-color" content="#162542" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #f6f4ef;
+      --bg: #fbf9f5;
       --card: #ffffff;
-      --ink: #132238;
-      --muted: #556273;
-      --accent: #0f294a;
-      --gold: #b5892e;
-      --accent-ink: #ffffff;
-      --border: #dcd8ce;
+      --soft: #f3efe6;
+      --ink: #172030;
+      --muted: #5a6678;
+      --navy: #162542;
+      --navy-2: #223861;
+      --gold: #c5a059;
+      --border: #e3ddd0;
       --danger: #9e2a2b;
-      --soft: #eef2f7;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow: 0 6px 20px rgba(22, 37, 66, 0.06);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
+      -webkit-font-smoothing: antialiased;
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 18px;
+      padding: 16px;
     }
 
     .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--gold);
-      border-radius: 14px;
-      padding: 20px;
-      text-align: center;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
       margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(15, 41, 74, 0.06);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
     .hero img {
-      width: 140px;
-      max-width: 55%;
-      height: auto;
-      display: block;
-      margin: 0 auto 10px;
-      border-radius: 10px;
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1.5px solid rgba(197, 160, 89, 0.65);
+      background: #ffffff;
+      flex-shrink: 0;
     }
 
     .hero h1 {
       margin: 0;
-      font-size: 1.7rem;
-      color: var(--accent);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.01em;
     }
 
     .hero p {
-      margin: 6px 0 12px;
-      color: var(--muted);
+      margin: 3px 0 0;
+      color: #dce3f0;
+      font-size: 0.9rem;
     }
 
     .yt-btn {
-      display: inline-block;
-      padding: 9px 14px;
-      border-radius: 9px;
-      background: #fff5f5;
-      color: #9e1b1b;
-      border: 1px solid #f1c2c2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
       font-weight: 600;
+      font-size: 0.9rem;
       text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .yt-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: 330px 1fr;
       gap: 16px;
       align-items: start;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .grid { grid-template-columns: 1fr; }
     }
 
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius-lg);
       padding: 16px;
-      box-shadow: 0 2px 10px rgba(15, 41, 74, 0.04);
+      box-shadow: var(--shadow);
     }
 
     .row {
@@ -110,57 +141,102 @@
 
     h2 {
       margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
       font-size: 1.2rem;
-      color: var(--accent);
+      color: var(--navy);
+    }
+
+    .count-pill {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--soft);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
     }
 
     input, textarea, select {
       width: 100%;
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: var(--radius-sm);
       padding: 10px 12px;
       font: inherit;
       color: var(--ink);
-      background: #fff;
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(22, 37, 66, 0.1);
     }
 
     textarea {
-      min-height: 110px;
+      min-height: 112px;
       resize: vertical;
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
     label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--muted);
       margin: 12px 0 5px;
       text-transform: uppercase;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .chip.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
     }
 
     button {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--ink);
-      padding: 8px 12px;
-      border-radius: 9px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
       font: inherit;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.06s ease, background 0.15s ease;
     }
 
+    button:active { transform: scale(0.99); }
+
     button.primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
     }
 
     button.danger {
       color: var(--danger);
-      border-color: #e6b8b8;
-      background: #fff9f9;
+      border-color: #e7c2c2;
+      background: #fff8f8;
     }
 
     .list {
@@ -168,6 +244,9 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 2px;
     }
 
     .item {
@@ -175,116 +254,164 @@
       width: 100%;
       border: 1px solid var(--border);
       border-left: 4px solid var(--gold);
-      border-radius: 10px;
+      border-radius: var(--radius-md);
       padding: 10px 12px;
-      background: #fff;
+      background: #ffffff;
     }
 
     .item.active {
       background: var(--soft);
-      border-color: var(--accent);
-      border-left-color: var(--accent);
+      border-color: var(--navy);
+      border-left-color: var(--navy);
     }
 
     .item-title {
       font-weight: 700;
-      color: var(--accent);
+      color: var(--navy);
       display: block;
     }
 
     .item-sub {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
     }
 
     .box-local {
       margin-top: 14px;
       padding: 12px;
-      border-radius: 10px;
+      border-radius: var(--radius-md);
       background: var(--soft);
       border: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--muted);
+      line-height: 1.45;
     }
 
     .box-local strong {
-      color: var(--accent);
+      color: var(--navy);
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    .status {
-      font-size: 0.85rem;
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
       color: var(--muted);
-      margin-top: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 12px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .two-col { grid-template-columns: 1fr; }
     }
 
     .pulpito-banner {
       display: none;
       margin-bottom: 12px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #fff;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--navy);
+      color: #ffffff;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pulpito-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pulpito-controls button {
+      padding: 6px 10px;
+      font-size: 0.82rem;
     }
 
     .pulpito-view {
       margin-top: 12px;
-      padding: 18px;
-      border-radius: 12px;
+      padding: 22px;
+      border-radius: var(--radius-lg);
       background: #0f172a;
       color: #f8fafc;
-      line-height: 1.65;
+      line-height: 1.7;
+      font-size: var(--pulpito-size, 20px);
+    }
+
+    .pulpito-view.theme-sepia {
+      background: #f4ecd8;
+      color: #2b2115;
+    }
+
+    .pulpito-view.theme-light {
+      background: #ffffff;
+      color: #132238;
+      border: 1px solid var(--border);
     }
 
     .pulpito-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
       padding-bottom: 10px;
       margin-bottom: 14px;
     }
 
     .pulpito-marca {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #f6d37a;
+      color: var(--gold);
     }
 
     .pulpito-fecha {
-      font-size: 0.85rem;
-      color: #cbd5e1;
+      font-size: 0.82rem;
+      opacity: 0.85;
     }
 
     .pulpito-base {
-      color: #e2e8f0;
-      margin-bottom: 14px;
+      opacity: 0.9;
+      margin-bottom: 16px;
       text-transform: uppercase;
-      font-size: 0.9rem;
-      letter-spacing: 0.04em;
+      font-size: 0.85em;
+      letter-spacing: 0.05em;
     }
 
     .pulpito-sec {
-      margin-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      padding-top: 10px;
+      margin-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      padding-top: 12px;
     }
 
     .pulpito-sec h3 {
       margin: 0 0 6px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
-      color: #f6d37a;
+      letter-spacing: 0.06em;
+      color: var(--gold);
     }
 
     .pulpito-sec p {
@@ -294,6 +421,7 @@
 
     body.pulpito .sidebar,
     body.pulpito .hero,
+    body.pulpito .meta-bar,
     body.pulpito .editor-controls,
     body.pulpito .editor-fields {
       display: none;
@@ -312,6 +440,7 @@
     @media print {
       .sidebar,
       .hero,
+      .meta-bar,
       .actions,
       .pulpito-banner,
       .editor-controls,
@@ -320,10 +449,7 @@
       button {
         display: none !important;
       }
-      body,
-      main,
-      .panel,
-      .grid {
+      body, main, .panel, .grid {
         display: block !important;
         background: #ffffff !important;
         color: #000000 !important;
@@ -335,6 +461,7 @@
         background: #ffffff !important;
         color: #000000 !important;
         padding: 0 !important;
+        font-size: 12pt !important;
       }
     }
   </style>
@@ -342,49 +469,74 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <img src="logo.png" alt="Logo El Mensajero de Dios" />
-      <h1>El Mensajero de Dios</h1>
-      <p>Biblia · Historia · Teología · Vida Cristiana</p>
+      <div class="hero-brand">
+        <img src="logo.png" alt="Logo El Mensajero de Dios" />
+        <div>
+          <h1>El Mensajero de Dios</h1>
+          <p>Biblia · Historia · Teología · Vida Cristiana</p>
+        </div>
+      </div>
       <a class="yt-btn" href="https://youtube.com/@espinalmarcos1?si=cNZ2VzGSkObokmQb" target="_blank" rel="noopener noreferrer">
-        <span aria-hidden="true">▶</span> Ver canal en YouTube
+        <span aria-hidden="true">▶</span> Canal en YouTube
       </a>
     </header>
 
     <main class="grid">
       <aside class="panel sidebar">
         <div class="row">
-          <h2>Sermones</h2>
+          <div class="row" style="gap:8px;">
+            <h2>Mis Sermones</h2>
+            <span class="count-pill" id="contadorSermones">0</span>
+          </div>
           <button class="primary" id="btnNuevo" type="button">+ Nuevo</button>
         </div>
 
         <div style="margin-top:10px;">
-          <input id="buscar" type="search" placeholder="Buscar por tema o base..." />
+          <input id="buscar" type="search" placeholder="Buscar por tema, base o etiqueta..." />
+        </div>
+
+        <div class="chips" id="filtros">
+          <button type="button" class="chip active" data-filtro="todos">Todos</button>
+          <button type="button" class="chip" data-filtro="expositivo">Expositivo</button>
+          <button type="button" class="chip" data-filtro="tematico">Temático</button>
+          <button type="button" class="chip" data-filtro="predicado">Predicado</button>
         </div>
 
         <div class="list" id="listaSermones"></div>
 
         <div class="box-local">
-          <strong>Almacenamiento privado en este equipo</strong>
-          Tus sermones se guardan solo en este dispositivo (sin nube ni cuentas compartidas). Usa Exportar JSON/MD para respaldar.
+          <strong>Guardado privado en este equipo</strong>
+          Tus sermones permanecen solo en este teléfono.
+          <span id="estadoRespaldo" style="display:block;margin-top:4px;">Sin copia reciente registrada.</span>
         </div>
 
         <div class="actions no-print">
-          <button id="btnExportJson" type="button">Respaldar JSON</button>
-          <button id="btnImportJson" type="button">Subir JSON</button>
+          <button id="btnExportJson" type="button">Guardar copia</button>
+          <button id="btnImportJson" type="button">Restaurar copia</button>
           <input id="fileJson" type="file" accept=".json,application/json" hidden />
         </div>
       </aside>
 
       <section class="panel">
         <div class="pulpito-banner">
-          <span><strong>Modo Púlpito activo</strong></span>
-          <button id="btnSalirPulpito" type="button">Salir</button>
+          <span><strong>Modo Púlpito</strong></span>
+          <div class="pulpito-controls">
+            <button type="button" id="btnLetraMenos">A-</button>
+            <button type="button" id="btnLetraMas">A+</button>
+            <button type="button" id="btnTemaPulpito">Tema: Oscuro</button>
+            <button type="button" id="btnWakeLock">Pantalla: Auto</button>
+            <button type="button" id="btnSalirPulpito">Salir</button>
+          </div>
         </div>
 
-        <div class="status" id="estadoGuardado">Modo local activo</div>
+        <div class="meta-bar">
+          <span id="estadoGuardado">Listo</span>
+          <span id="metricasLectura">0 palabras · ~0 min</span>
+        </div>
 
         <div class="actions editor-controls">
-          <button id="btnPulpito" type="button">Modo Púlpito</button>
+          <button class="primary" id="btnPulpito" type="button">Modo Púlpito</button>
+          <button id="btnPlantilla" type="button">Plantilla expositiva</button>
           <button id="btnDuplicar" type="button">Duplicar</button>
           <button id="btnExportMd" type="button">Exportar .MD</button>
           <button id="btnImprimir" type="button">Imprimir / PDF</button>
@@ -394,8 +546,20 @@
         <div id="vistaPulpito" class="pulpito-view" hidden></div>
 
         <div class="editor-fields">
-          <label for="tema">Tema</label>
-          <input id="tema" type="text" placeholder="Ej. La gracia que transforma" />
+          <div class="two-col">
+            <div>
+              <label for="tema">Tema</label>
+              <input id="tema" type="text" placeholder="Ej. La gracia que transforma" />
+            </div>
+            <div>
+              <label for="tipo">Tipo / Estado</label>
+              <select id="tipo">
+                <option value="expositivo">Expositivo</option>
+                <option value="tematico">Temático</option>
+                <option value="predicado">Predicado</option>
+              </select>
+            </div>
+          </div>
 
           <label for="base">Base bíblica</label>
           <input id="base" type="text" placeholder="Ej. Efesios 2:8-9" />
@@ -418,6 +582,16 @@
 
   <script>
     const STORAGE_KEY = "mensajero_sermones_privados_v1";
+    const BACKUP_KEY = "mensajero_ultimo_respaldo_v1";
+    let filtroActual = "todos";
+    let tamPulpito = 20;
+    let temaIdx = 0;
+    const temasPulpito = [
+      { cls: "", label: "Tema: Oscuro" },
+      { cls: "theme-sepia", label: "Tema: Sepia" },
+      { cls: "theme-light", label: "Tema: Claro" }
+    ];
+    let wakeLockSentinel = null;
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -432,6 +606,7 @@
       return {
         id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
         tema: "Nuevo sermón",
+        tipo: "expositivo",
         base: "Sin base",
         introduccion: "",
         desarrollo: "",
@@ -448,27 +623,51 @@
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.sermones) && parsed.sermones.length > 0) {
             return {
-              sermones: parsed.sermones,
+              sermones: parsed.sermones.map((s) => ({ tipo: "expositivo", ...s })),
               activoId: parsed.activoId || parsed.sermones[0].id
             };
           }
         }
       } catch (e) {}
-
       const inicial = crearSermonVacio();
       return { sermones: [inicial], activoId: inicial.id };
     }
 
     let estado = cargarEstado();
 
-    function guardarEstado() {
+    function persistir(marcarHora = true) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
-      const hora = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      document.getElementById("estadoGuardado").textContent = "Guardado local · " + hora;
+      if (marcarHora) {
+        const hora = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        document.getElementById("estadoGuardado").textContent = "Guardado local · " + hora;
+      }
+      actualizarMetricas();
+      actualizarEstadoRespaldo();
+    }
+
+    function actualizarEstadoRespaldo() {
+      const el = document.getElementById("estadoRespaldo");
+      const last = localStorage.getItem(BACKUP_KEY);
+      if (!last) {
+        el.textContent = "Sugerencia: guarda una copia de seguridad periódica.";
+        return;
+      }
+      const d = new Date(last);
+      const dias = Math.floor((Date.now() - d.getTime()) / (1000 * 60 * 60 * 24));
+      el.textContent = `Última copia: ${d.toLocaleDateString("es-DO")} (${dias === 0 ? "hoy" : "hace " + dias + " d"})`;
     }
 
     function getActivo() {
       return estado.sermones.find((s) => s.id === estado.activoId) || estado.sermones[0];
+    }
+
+    function actualizarMetricas() {
+      const s = getActivo();
+      const texto = [s.introduccion, s.desarrollo, s.aplicacion, s.notas].join(" ").trim();
+      const palabras = texto ? texto.split(/\s+/).length : 0;
+      const minutos = Math.max(1, Math.round(palabras / 130));
+      document.getElementById("metricasLectura").textContent =
+        palabras ? `${palabras} palabras · ~${minutos} min` : "0 palabras · ~0 min";
     }
 
     function renderLista() {
@@ -476,9 +675,16 @@
       const cont = document.getElementById("listaSermones");
       cont.innerHTML = "";
 
-      const filtrados = estado.sermones.filter((s) =>
-        (s.tema || "").toLowerCase().includes(q) || (s.base || "").toLowerCase().includes(q)
-      );
+      const filtrados = estado.sermones.filter((s) => {
+        const matchTexto =
+          (s.tema || "").toLowerCase().includes(q) ||
+          (s.base || "").toLowerCase().includes(q) ||
+          (s.tipo || "").toLowerCase().includes(q);
+        const matchFiltro = filtroActual === "todos" || (s.tipo || "expositivo") === filtroActual;
+        return matchTexto && matchFiltro;
+      });
+
+      document.getElementById("contadorSermones").textContent = String(estado.sermones.length);
 
       filtrados.forEach((s) => {
         const btn = document.createElement("button");
@@ -486,11 +692,14 @@
         btn.className = "item" + (s.id === estado.activoId ? " active" : "");
         btn.innerHTML = `
           <span class="item-title">${escapeHtml(s.tema || "Sin tema")}</span>
-          <span class="item-sub">${escapeHtml(s.base || "Sin base")}</span>
+          <span class="item-sub">
+            <span>${escapeHtml(s.base || "Sin base")}</span>
+            <span>${escapeHtml(s.tipo || "expositivo")}</span>
+          </span>
         `;
         btn.addEventListener("click", () => {
           estado.activoId = s.id;
-          guardarEstado();
+          persistir(false);
           cargarEditor();
           renderLista();
         });
@@ -501,28 +710,55 @@
     function cargarEditor() {
       const s = getActivo();
       document.getElementById("tema").value = s.tema || "";
+      document.getElementById("tipo").value = s.tipo || "expositivo";
       document.getElementById("base").value = s.base || "";
       document.getElementById("introduccion").value = s.introduccion || "";
       document.getElementById("desarrollo").value = s.desarrollo || "";
       document.getElementById("aplicacion").value = s.aplicacion || "";
       document.getElementById("notas").value = s.notas || "";
+      actualizarMetricas();
     }
 
-    ["tema", "base", "introduccion", "desarrollo", "aplicacion", "notas"].forEach((campo) => {
-      document.getElementById(campo).addEventListener("input", (e) => {
+    ["tema", "tipo", "base", "introduccion", "desarrollo", "aplicacion", "notas"].forEach((campo) => {
+      const el = document.getElementById(campo);
+      const evento = campo === "tipo" ? "change" : "input";
+      el.addEventListener(evento, (e) => {
         const s = getActivo();
         s[campo] = e.target.value;
         s.actualizado = new Date().toISOString();
-        guardarEstado();
-        if (campo === "tema" || campo === "base") renderLista();
+        persistir(true);
+        if (campo === "tema" || campo === "base" || campo === "tipo") renderLista();
       });
+    });
+
+    document.querySelectorAll("#filtros .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#filtros .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        filtroActual = chip.dataset.filtro;
+        renderLista();
+      });
+    });
+
+    document.getElementById("btnPlantilla").addEventListener("click", () => {
+      const s = getActivo();
+      if (!s.introduccion && !s.desarrollo && !s.aplicacion) {
+        s.introduccion = "Contexto histórico del pasaje y pregunta central.";
+        s.desarrollo = "1. Verdad principal del texto\n2. Tensión o contraste en el pasaje\n3. Obra de Cristo / Gracia";
+        s.aplicacion = "Acción concreta para esta semana y oración final.";
+        s.actualizado = new Date().toISOString();
+        persistir(true);
+        cargarEditor();
+      } else {
+        alert("El sermón ya tiene contenido. Usa '+ Nuevo' si quieres partir de una plantilla limpia.");
+      }
     });
 
     document.getElementById("btnNuevo").addEventListener("click", () => {
       const nuevo = crearSermonVacio();
       estado.sermones.unshift(nuevo);
       estado.activoId = nuevo.id;
-      guardarEstado();
+      persistir(true);
       cargarEditor();
       renderLista();
     });
@@ -537,12 +773,13 @@
       };
       estado.sermones.unshift(copia);
       estado.activoId = copia.id;
-      guardarEstado();
+      persistir(true);
       cargarEditor();
       renderLista();
     });
 
     document.getElementById("btnEliminar").addEventListener("click", () => {
+      if (!confirm("¿Eliminar este sermón?")) return;
       if (estado.sermones.length === 1) {
         estado.sermones = [crearSermonVacio()];
         estado.activoId = estado.sermones[0].id;
@@ -550,7 +787,7 @@
         estado.sermones = estado.sermones.filter((s) => s.id !== estado.activoId);
         estado.activoId = estado.sermones[0].id;
       }
-      guardarEstado();
+      persistir(true);
       cargarEditor();
       renderLista();
     });
@@ -580,9 +817,11 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "respaldo-sermones.json";
+      a.download = "respaldo-mensajero-sermones.json";
       a.click();
       URL.revokeObjectURL(url);
+      localStorage.setItem(BACKUP_KEY, new Date().toISOString());
+      actualizarEstadoRespaldo();
     });
 
     document.getElementById("btnImportJson").addEventListener("click", () => {
@@ -601,6 +840,7 @@
         const normalizados = lista.map((item, i) => ({
           id: item.id || ("imp_" + Date.now() + "_" + i),
           tema: item.tema || "Sermón importado",
+          tipo: item.tipo || "expositivo",
           base: item.base || "Sin base",
           introduccion: item.introduccion || "",
           desarrollo: item.desarrollo || "",
@@ -611,18 +851,18 @@
 
         estado.sermones = normalizados.concat(estado.sermones);
         estado.activoId = normalizados[0].id;
-        guardarEstado();
+        persistir(true);
         cargarEditor();
         renderLista();
       } catch (err) {
-        alert("No se pudo importar el JSON. Verifica el archivo.");
+        alert("No se pudo restaurar el archivo. Verifica que sea una copia válida.");
       } finally {
         e.target.value = "";
       }
     });
 
     function renderVistaPulpito() {
-      const s = typeof getActivo === "function" ? getActivo() : null;
+      const s = getActivo();
       const vista = document.getElementById("vistaPulpito");
       if (!s || !vista) return;
 
@@ -639,9 +879,10 @@
         </section>
       `;
 
+      vista.style.setProperty("--pulpito-size", tamPulpito + "px");
       vista.innerHTML = `
         <header class="pulpito-header">
-          <span class="pulpito-marca">Mensajeros de Dios</span>
+          <span class="pulpito-marca">El Mensajero de Dios</span>
           <span class="pulpito-fecha">${escapeHtml(fechaTexto)}</span>
         </header>
         <h2>${escapeHtml(s.tema || "Sin tema")}</h2>
@@ -653,78 +894,91 @@
       `;
     }
 
-    function abrirVentanaImpresion() {
+    async function toggleWakeLock() {
+      const btn = document.getElementById("btnWakeLock");
+      if (!("wakeLock" in navigator)) {
+        btn.textContent = "Pantalla: No sop.";
+        return;
+      }
+      try {
+        if (!wakeLockSentinel) {
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+          btn.textContent = "Pantalla: Activa";
+          wakeLockSentinel.addEventListener("release", () => {
+            wakeLockSentinel = null;
+            btn.textContent = "Pantalla: Auto";
+          });
+        } else {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+          btn.textContent = "Pantalla: Auto";
+        }
+      } catch (e) {
+        btn.textContent = "Pantalla: Auto";
+      }
+    }
+
+    document.getElementById("btnLetraMenos").addEventListener("click", () => {
+      tamPulpito = Math.max(16, tamPulpito - 2);
+      renderVistaPulpito();
+    });
+
+    document.getElementById("btnLetraMas").addEventListener("click", () => {
+      tamPulpito = Math.min(34, tamPulpito + 2);
+      renderVistaPulpito();
+    });
+
+    document.getElementById("btnTemaPulpito").addEventListener("click", (e) => {
+      temaIdx = (temaIdx + 1) % temasPulpito.length;
+      const vista = document.getElementById("vistaPulpito");
+      vista.classList.remove("theme-sepia", "theme-light");
+      if (temasPulpito[temaIdx].cls) vista.classList.add(temasPulpito[temaIdx].cls);
+      e.target.textContent = temasPulpito[temaIdx].label;
+    });
+
+    document.getElementById("btnWakeLock").addEventListener("click", toggleWakeLock);
+
+    document.getElementById("btnImprimir").addEventListener("click", () => {
       renderVistaPulpito();
       const vista = document.getElementById("vistaPulpito");
       const w = window.open("", "_blank", "width=800,height=900");
-
       if (!w) {
-        const prevHidden = vista ? vista.hidden : true;
-        if (vista) vista.hidden = false;
-        window.scrollTo(0, 0);
+        const prevHidden = vista.hidden;
+        vista.hidden = false;
         window.print();
-        if (vista) vista.hidden = prevHidden;
+        vista.hidden = prevHidden;
         return;
       }
-
       w.document.open();
-      w.document.write(`<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <title>Imprimir sermón</title>
-  <style>
-    body { font-family: system-ui, -apple-system, sans-serif; color: #0f172a; background: #fff; margin: 24px; line-height: 1.6; }
-    .pulpito-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #0f172a; padding-bottom: 10px; margin-bottom: 16px; }
-    .pulpito-marca { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #0f172a; }
-    .pulpito-fecha { font-size: 0.85rem; color: #475569; }
-    h2 { margin: 0 0 6px; font-size: 1.45rem; color: #0f172a; }
-    .pulpito-base { color: #334155; margin-bottom: 18px; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.04em; }
-    .pulpito-sec { margin-top: 16px; border-top: 1px solid #cbd5e1; padding-top: 10px; }
-    .pulpito-sec h3 { margin: 0 0 6px; font-size: 0.85rem; text-transform: uppercase; color: #0f172a; }
-    .pulpito-sec p { margin: 0; white-space: pre-wrap; }
-  </style>
-</head>
-<body>${vista ? vista.innerHTML : ""}</body>
-</html>`);
+      w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Imprimir sermón</title><style>body{font-family:system-ui,-apple-system,sans-serif;color:#0f172a;margin:24px;line-height:1.6}.pulpito-header{display:flex;justify-content:space-between;border-bottom:1.5px solid #0f172a;padding-bottom:10px;margin-bottom:16px}.pulpito-marca{font-weight:800;letter-spacing:.14em;text-transform:uppercase}.pulpito-base{color:#334155;margin-bottom:18px;text-transform:uppercase;font-size:.9rem}.pulpito-sec{margin-top:16px;border-top:1px solid #cbd5e1;padding-top:10px}.pulpito-sec h3{margin:0 0 6px;font-size:.85rem;text-transform:uppercase}.pulpito-sec p{margin:0;white-space:pre-wrap}</style></head><body>${vista.innerHTML}</body></html>`);
       w.document.close();
       w.focus();
-      setTimeout(() => {
-        w.print();
-      }, 250);
-    }
-
-    document.getElementById("btnImprimir")?.addEventListener("click", () => {
-      abrirVentanaImpresion();
+      setTimeout(() => w.print(), 250);
     });
 
-    document.getElementById("btnPulpito")?.addEventListener("click", () => {
+    document.getElementById("btnPulpito").addEventListener("click", () => {
       renderVistaPulpito();
-      const vista = document.getElementById("vistaPulpito");
-      if (vista) vista.hidden = false;
+      document.getElementById("vistaPulpito").hidden = false;
       document.body.classList.add("pulpito");
       window.scrollTo(0, 0);
     });
 
-    document.getElementById("btnSalirPulpito")?.addEventListener("click", () => {
-      const vista = document.getElementById("vistaPulpito");
-      if (vista) vista.hidden = true;
+    document.getElementById("btnSalirPulpito").addEventListener("click", async () => {
+      document.getElementById("vistaPulpito").hidden = true;
       document.body.classList.remove("pulpito");
+      if (wakeLockSentinel) {
+        try { await wakeLockSentinel.release(); } catch (e) {}
+        wakeLockSentinel = null;
+        document.getElementById("btnWakeLock").textContent = "Pantalla: Auto";
+      }
     });
 
     document.getElementById("buscar").addEventListener("input", renderLista);
 
     cargarEditor();
     renderLista();
-    guardarEstado();
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.getRegistrations().then((regs) => {
-          regs.forEach((reg) => reg.unregister());
-        }).catch(() => {});
-      });
-    }
+    persistir(false);
   </script>
 </body>
 </html>
+
