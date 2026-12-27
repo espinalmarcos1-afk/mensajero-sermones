@@ -1133,9 +1133,22 @@
     });
     document.getElementById("navNuevo").addEventListener("click", () => {
       document.getElementById("btnNuevo").click();
-    });
-    document.getElementById("navRespaldo").addEventListener("click", () => {
+      document.getElementById("navRespaldo").addEventListener("click", () => {
       document.getElementById("btnExportJson").click();
+    });
+
+    document.addEventListener("visibilitychange", async () => {
+      const enPulpito = document.body.classList.contains("pulpito");
+      if (document.visibilityState === "visible" && enPulpito && !wakeLockSentinel) {
+        await toggleWakeLock();
+      }
+    });
+
+    cargarEditor();
+    renderLista();
+    persistir(false);
+
+    
     });
 
     cargarEditor();
