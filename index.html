@@ -1151,5 +1151,13 @@
       });
     }
   </script>
+  <script>
+  window.addEventListener("error", function (e) {
+    alert("Error JS: " + e.message + " (línea " + e.lineno + ")");
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    alert("Error Promise: " + (e.reason && e.reason.message ? e.reason.message : e.reason));
+  });
+  </script>
 </body>
 </html>
