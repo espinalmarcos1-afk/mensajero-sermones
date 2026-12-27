@@ -1,13 +1,13 @@
-
 [
   {
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "TU_PACKAGE_NAME_AQUI",
+      "package_name": "io.github.espinalmarcos1_afk.twa",
       "sha256_cert_fingerprints": [
-        "00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF"
+        "63:CE:DE:7F:62:3C:F1:DE:CE:B7:CE:CD:D7:A8:3A:C2:44:31:8D:57:B9:C3:14:B4:AE:AD:FB:50:8F:26:45:18"
       ]
     }
   }
 ]
+
