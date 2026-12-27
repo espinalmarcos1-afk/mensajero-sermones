@@ -942,8 +942,10 @@
         `# ${s.tema || "Mensaje"}`,
         `**Tipo:** ${etiquetaTipo(s)} · **Estado:** ${LABELS_ESTADO[s.estadoMsg] || "Borrador"}`,
         `**Base bíblica:** ${s.base || ""}`,
-        `## Introducción\n${s.introduccion \vert{}\vert{} ""}`, `## Desarrollo\n${s.desarrollo || ""}`,
-        `## Aplicación\n${s.aplicacion \vert{}\vert{} ""}`, `## Notas\n${s.notas || ""}`
+        `## Introducción\n${s.introduccion || ""}`,
+        `## Desarrollo\n${s.desarrollo || ""}`,
+        `## Aplicación\n${s.aplicacion || ""}`,
+        `## Notas\n${s.notas || ""}`
       ].join("\n\n");
 
       const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
@@ -1021,8 +1023,8 @@
         <section class="pulpito-sec">
           <h3>${titulo}</h3>
           <p>${escapeHtml(valor || "—")}</p>
-
-        `;
+        </section>
+      `;
 
       vista.style.setProperty("--pulpito-size", tamPulpito + "px");
       vista.innerHTML = `
@@ -1144,3 +1146,4 @@
   </script>
 </body>
 </html>
+
