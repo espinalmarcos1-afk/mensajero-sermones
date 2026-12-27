@@ -114,7 +114,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: 330px 1fr;
+      grid-template-columns: 335px 1fr;
       gap: 16px;
       align-items: start;
     }
@@ -189,27 +189,17 @@
       text-transform: uppercase;
     }
 
-    .chips {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       margin-top: 10px;
     }
 
-    .chip {
-      font-size: 0.78rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+    .filter-row select {
+      padding: 8px 10px;
+      font-size: 0.84rem;
       background: var(--soft);
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .chip.active {
-      background: var(--navy);
-      color: #ffffff;
-      border-color: var(--navy);
     }
 
     button {
@@ -244,7 +234,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 420px;
+      max-height: 430px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -274,10 +264,24 @@
     .item-sub {
       font-size: 0.82rem;
       color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
       margin-top: 2px;
+    }
+
+    .item-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--navy);
+      border: 1px solid var(--border);
     }
 
     .box-local {
@@ -316,14 +320,14 @@
       margin-top: 12px;
     }
 
-    .two-col {
+    .three-col {
       display: grid;
-      grid-template-columns: 1fr 180px;
+      grid-template-columns: 1.4fr 1fr 0.9fr;
       gap: 10px;
     }
 
-    @media (max-width: 600px) {
-      .two-col { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .three-col { grid-template-columns: 1fr; }
     }
 
     .pulpito-banner {
@@ -492,14 +496,29 @@
         </div>
 
         <div style="margin-top:10px;">
-          <input id="buscar" type="search" placeholder="Buscar por tema, base o etiqueta..." />
+          <input id="buscar" type="search" placeholder="Buscar por tema, base o tipo..." />
         </div>
 
-        <div class="chips" id="filtros">
-          <button type="button" class="chip active" data-filtro="todos">Todos</button>
-          <button type="button" class="chip" data-filtro="expositivo">Expositivo</button>
-          <button type="button" class="chip" data-filtro="tematico">Temático</button>
-          <button type="button" class="chip" data-filtro="predicado">Predicado</button>
+        <div class="filter-row">
+          <select id="filtroTipo" aria-label="Filtrar por tipo">
+            <option value="todos">Tipo: Todos</option>
+            <option value="expositivo">Expositivo</option>
+            <option value="hilativo">Hilativo</option>
+            <option value="tematico">Temático</option>
+            <option value="discipulado">Discipulado</option>
+            <option value="celulas">Células</option>
+            <option value="estudio">Estudio bíblico</option>
+            <option value="exhortacion">Exhortación</option>
+            <option value="ensenanza">Enseñanza</option>
+            <option value="otros">Otros</option>
+          </select>
+
+          <select id="filtroEstado" aria-label="Filtrar por estado">
+            <option value="todos">Estado: Todos</option>
+            <option value="borrador">Borrador</option>
+            <option value="listo">Listo</option>
+            <option value="predicado">Predicado</option>
+          </select>
         </div>
 
         <div class="list" id="listaSermones"></div>
@@ -507,7 +526,7 @@
         <div class="box-local">
           <strong>Guardado privado en este equipo</strong>
           Tus sermones permanecen solo en este teléfono.
-          <span id="estadoRespaldo" style="display:block;margin-top:4px;">Sin copia reciente registrada.</span>
+          <span id="estadoRespaldo" style="display:block;margin-top:4px;">Sugerencia: guarda una copia periódica.</span>
         </div>
 
         <div class="actions no-print">
@@ -546,19 +565,38 @@
         <div id="vistaPulpito" class="pulpito-view" hidden></div>
 
         <div class="editor-fields">
-          <div class="two-col">
+          <div class="three-col">
             <div>
               <label for="tema">Tema</label>
               <input id="tema" type="text" placeholder="Ej. La gracia que transforma" />
             </div>
             <div>
-              <label for="tipo">Tipo / Estado</label>
+              <label for="tipo">Tipo de mensaje</label>
               <select id="tipo">
                 <option value="expositivo">Expositivo</option>
+                <option value="hilativo">Hilativo</option>
                 <option value="tematico">Temático</option>
+                <option value="discipulado">Discipulado</option>
+                <option value="celulas">Células</option>
+                <option value="estudio">Estudio bíblico</option>
+                <option value="exhortacion">Exhortación</option>
+                <option value="ensenanza">Enseñanza</option>
+                <option value="otros">Otros</option>
+              </select>
+            </div>
+            <div>
+              <label for="estadoMsg">Estado</label>
+              <select id="estadoMsg">
+                <option value="borrador">Borrador</option>
+                <option value="listo">Listo</option>
                 <option value="predicado">Predicado</option>
               </select>
             </div>
+          </div>
+
+          <div id="wrapTipoPersonalizado" hidden>
+            <label for="tipoPersonalizado">Especificar tipo (Otros)</label>
+            <input id="tipoPersonalizado" type="text" placeholder="Ej. Devocional, apologética, evangelismo, boda..." />
           </div>
 
           <label for="base">Base bíblica</label>
@@ -583,7 +621,27 @@
   <script>
     const STORAGE_KEY = "mensajero_sermones_privados_v1";
     const BACKUP_KEY = "mensajero_ultimo_respaldo_v1";
-    let filtroActual = "todos";
+
+    const LABELS_TIPO = {
+      expositivo: "Expositivo",
+      hilativo: "Hilativo",
+      tematico: "Temático",
+      discipulado: "Discipulado",
+      celulas: "Células",
+      estudio: "Estudio bíblico",
+      exhortacion: "Exhortación",
+      ensenanza: "Enseñanza",
+      otros: "Otros"
+    };
+
+    const LABELS_ESTADO = {
+      borrador: "Borrador",
+      listo: "Listo",
+      predicado: "Predicado"
+    };
+
+    let filtroTipo = "todos";
+    let filtroEstado = "todos";
     let tamPulpito = 20;
     let temaIdx = 0;
     const temasPulpito = [
@@ -602,11 +660,22 @@
         .replace(/'/g, "&#39;");
     }
 
+    function etiquetaTipo(s) {
+      const t = s.tipo || "expositivo";
+      if (t === "otros") {
+        const custom = (s.tipoPersonalizado || "").trim();
+        return custom ? `Otros · ${custom}` : "Otros";
+      }
+      return LABELS_TIPO[t] || t;
+    }
+
     function crearSermonVacio() {
       return {
         id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-        tema: "Nuevo sermón",
+        tema: "Nuevo mensaje",
         tipo: "expositivo",
+        tipoPersonalizado: "",
+        estadoMsg: "borrador",
         base: "Sin base",
         introduccion: "",
         desarrollo: "",
@@ -623,7 +692,12 @@
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed.sermones) && parsed.sermones.length > 0) {
             return {
-              sermones: parsed.sermones.map((s) => ({ tipo: "expositivo", ...s })),
+              sermones: parsed.sermones.map((s) => ({
+                tipo: "expositivo",
+                tipoPersonalizado: "",
+                estadoMsg: "borrador",
+                ...s
+              })),
               activoId: parsed.activoId || parsed.sermones[0].id
             };
           }
@@ -649,7 +723,7 @@
       const el = document.getElementById("estadoRespaldo");
       const last = localStorage.getItem(BACKUP_KEY);
       if (!last) {
-        el.textContent = "Sugerencia: guarda una copia de seguridad periódica.";
+        el.textContent = "Sugerencia: guarda una copia periódica.";
         return;
       }
       const d = new Date(last);
@@ -670,18 +744,25 @@
         palabras ? `${palabras} palabras · ~${minutos} min` : "0 palabras · ~0 min";
     }
 
+    function sincronizarCampoOtros() {
+      const tipo = document.getElementById("tipo").value;
+      document.getElementById("wrapTipoPersonalizado").hidden = tipo !== "otros";
+    }
+
     function renderLista() {
       const q = document.getElementById("buscar").value.trim().toLowerCase();
       const cont = document.getElementById("listaSermones");
       cont.innerHTML = "";
 
       const filtrados = estado.sermones.filter((s) => {
+        const tipoLabel = etiquetaTipo(s).toLowerCase();
         const matchTexto =
           (s.tema || "").toLowerCase().includes(q) ||
           (s.base || "").toLowerCase().includes(q) ||
-          (s.tipo || "").toLowerCase().includes(q);
-        const matchFiltro = filtroActual === "todos" || (s.tipo || "expositivo") === filtroActual;
-        return matchTexto && matchFiltro;
+          tipoLabel.includes(q);
+        const matchTipo = filtroTipo === "todos" || (s.tipo || "expositivo") === filtroTipo;
+        const matchEstado = filtroEstado === "todos" || (s.estadoMsg || "borrador") === filtroEstado;
+        return matchTexto && matchTipo && matchEstado;
       });
 
       document.getElementById("contadorSermones").textContent = String(estado.sermones.length);
@@ -692,10 +773,11 @@
         btn.className = "item" + (s.id === estado.activoId ? " active" : "");
         btn.innerHTML = `
           <span class="item-title">${escapeHtml(s.tema || "Sin tema")}</span>
-          <span class="item-sub">
-            <span>${escapeHtml(s.base || "Sin base")}</span>
-            <span>${escapeHtml(s.tipo || "expositivo")}</span>
-          </span>
+          <span class="item-sub">${escapeHtml(s.base || "Sin base")}</span>
+          <div class="item-tags">
+            <span class="tag">${escapeHtml(etiquetaTipo(s))}</span>
+            <span class="tag">${escapeHtml(LABELS_ESTADO[s.estadoMsg] || "Borrador")}</span>
+          </div>
         `;
         btn.addEventListener("click", () => {
           estado.activoId = s.id;
@@ -711,33 +793,40 @@
       const s = getActivo();
       document.getElementById("tema").value = s.tema || "";
       document.getElementById("tipo").value = s.tipo || "expositivo";
+      document.getElementById("tipoPersonalizado").value = s.tipoPersonalizado || "";
+      document.getElementById("estadoMsg").value = s.estadoMsg || "borrador";
       document.getElementById("base").value = s.base || "";
       document.getElementById("introduccion").value = s.introduccion || "";
       document.getElementById("desarrollo").value = s.desarrollo || "";
       document.getElementById("aplicacion").value = s.aplicacion || "";
       document.getElementById("notas").value = s.notas || "";
+      sincronizarCampoOtros();
       actualizarMetricas();
     }
 
-    ["tema", "tipo", "base", "introduccion", "desarrollo", "aplicacion", "notas"].forEach((campo) => {
+    ["tema", "tipo", "tipoPersonalizado", "estadoMsg", "base", "introduccion", "desarrollo", "aplicacion", "notas"].forEach((campo) => {
       const el = document.getElementById(campo);
-      const evento = campo === "tipo" ? "change" : "input";
+      const evento = (campo === "tipo" || campo === "estadoMsg") ? "change" : "input";
       el.addEventListener(evento, (e) => {
         const s = getActivo();
         s[campo] = e.target.value;
         s.actualizado = new Date().toISOString();
+        if (campo === "tipo") sincronizarCampoOtros();
         persistir(true);
-        if (campo === "tema" || campo === "base" || campo === "tipo") renderLista();
+        if (["tema", "tipo", "tipoPersonalizado", "estadoMsg", "base"].includes(campo)) {
+          renderLista();
+        }
       });
     });
 
-    document.querySelectorAll("#filtros .chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#filtros .chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        filtroActual = chip.dataset.filtro;
-        renderLista();
-      });
+    document.getElementById("filtroTipo").addEventListener("change", (e) => {
+      filtroTipo = e.target.value;
+      renderLista();
+    });
+
+    document.getElementById("filtroEstado").addEventListener("change", (e) => {
+      filtroEstado = e.target.value;
+      renderLista();
     });
 
     document.getElementById("btnPlantilla").addEventListener("click", () => {
@@ -750,7 +839,7 @@
         persistir(true);
         cargarEditor();
       } else {
-        alert("El sermón ya tiene contenido. Usa '+ Nuevo' si quieres partir de una plantilla limpia.");
+        alert("El mensaje ya tiene contenido. Usa '+ Nuevo' si quieres partir de una plantilla limpia.");
       }
     });
 
@@ -768,7 +857,7 @@
       const copia = {
         ...base,
         id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-        tema: (base.tema || "Sermón") + " (copia)",
+        tema: (base.tema || "Mensaje") + " (copia)",
         actualizado: new Date().toISOString()
       };
       estado.sermones.unshift(copia);
@@ -779,7 +868,7 @@
     });
 
     document.getElementById("btnEliminar").addEventListener("click", () => {
-      if (!confirm("¿Eliminar este sermón?")) return;
+      if (!confirm("¿Eliminar este mensaje?")) return;
       if (estado.sermones.length === 1) {
         estado.sermones = [crearSermonVacio()];
         estado.activoId = estado.sermones[0].id;
@@ -795,7 +884,8 @@
     document.getElementById("btnExportMd").addEventListener("click", () => {
       const s = getActivo();
       const md = [
-        `# ${s.tema || "Sermón"}`,
+        `# ${s.tema || "Mensaje"}`,
+        `**Tipo:** ${etiquetaTipo(s)} · **Estado:** ${LABELS_ESTADO[s.estadoMsg] || "Borrador"}`,
         `**Base bíblica:** ${s.base || ""}`,
         `## Introducción\n${s.introduccion || ""}`,
         `## Desarrollo\n${s.desarrollo || ""}`,
@@ -807,7 +897,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = (s.tema || "sermon").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".md";
+      a.download = (s.tema || "mensaje").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".md";
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -839,8 +929,10 @@
 
         const normalizados = lista.map((item, i) => ({
           id: item.id || ("imp_" + Date.now() + "_" + i),
-          tema: item.tema || "Sermón importado",
+          tema: item.tema || "Mensaje importado",
           tipo: item.tipo || "expositivo",
+          tipoPersonalizado: item.tipoPersonalizado || "",
+          estadoMsg: item.estadoMsg || "borrador",
           base: item.base || "Sin base",
           introduccion: item.introduccion || "",
           desarrollo: item.desarrollo || "",
@@ -886,7 +978,9 @@
           <span class="pulpito-fecha">${escapeHtml(fechaTexto)}</span>
         </header>
         <h2>${escapeHtml(s.tema || "Sin tema")}</h2>
-        <div class="pulpito-base">Base bíblica: ${escapeHtml(s.base || "Sin base")}</div>
+        <div class="pulpito-base">
+          ${escapeHtml(etiquetaTipo(s))} · Base bíblica: ${escapeHtml(s.base || "Sin base")}
+        </div>
         ${seccion("Introducción", s.introduccion)}
         ${seccion("Desarrollo / Puntos principales", s.desarrollo)}
         ${seccion("Aplicación y llamado", s.aplicacion)}
@@ -944,41 +1038,4 @@
       const w = window.open("", "_blank", "width=800,height=900");
       if (!w) {
         const prevHidden = vista.hidden;
-        vista.hidden = false;
-        window.print();
-        vista.hidden = prevHidden;
-        return;
-      }
-      w.document.open();
-      w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Imprimir sermón</title><style>body{font-family:system-ui,-apple-system,sans-serif;color:#0f172a;margin:24px;line-height:1.6}.pulpito-header{display:flex;justify-content:space-between;border-bottom:1.5px solid #0f172a;padding-bottom:10px;margin-bottom:16px}.pulpito-marca{font-weight:800;letter-spacing:.14em;text-transform:uppercase}.pulpito-base{color:#334155;margin-bottom:18px;text-transform:uppercase;font-size:.9rem}.pulpito-sec{margin-top:16px;border-top:1px solid #cbd5e1;padding-top:10px}.pulpito-sec h3{margin:0 0 6px;font-size:.85rem;text-transform:uppercase}.pulpito-sec p{margin:0;white-space:pre-wrap}</style></head><body>${vista.innerHTML}</body></html>`);
-      w.document.close();
-      w.focus();
-      setTimeout(() => w.print(), 250);
-    });
-
-    document.getElementById("btnPulpito").addEventListener("click", () => {
-      renderVistaPulpito();
-      document.getElementById("vistaPulpito").hidden = false;
-      document.body.classList.add("pulpito");
-      window.scrollTo(0, 0);
-    });
-
-    document.getElementById("btnSalirPulpito").addEventListener("click", async () => {
-      document.getElementById("vistaPulpito").hidden = true;
-      document.body.classList.remove("pulpito");
-      if (wakeLockSentinel) {
-        try { await wakeLockSentinel.release(); } catch (e) {}
-        wakeLockSentinel = null;
-        document.getElementById("btnWakeLock").textContent = "Pantalla: Auto";
-      }
-    });
-
-    document.getElementById("buscar").addEventListener("input", renderLista);
-
-    cargarEditor();
-    renderLista();
-    persistir(false);
-  </script>
-</body>
-</html>
-
+        vista.hidden =
