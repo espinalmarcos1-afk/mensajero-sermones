@@ -423,11 +423,32 @@
       white-space: pre-wrap;
     }
 
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: none;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(22, 37, 66, 0.08);
+      z-index: 30;
+    }
+
+    @media (max-width: 900px) {
+      body { padding-bottom: 76px; }
+      .bottom-nav { display: grid; }
+    }
+
     body.pulpito .sidebar,
     body.pulpito .hero,
     body.pulpito .meta-bar,
     body.pulpito .editor-controls,
-    body.pulpito .editor-fields {
+    body.pulpito .editor-fields,
+    body.pulpito .bottom-nav {
       display: none;
     }
 
@@ -449,6 +470,7 @@
       .pulpito-banner,
       .editor-controls,
       .editor-fields,
+      .bottom-nav,
       .no-print,
       button {
         display: none !important;
@@ -459,6 +481,7 @@
         color: #000000 !important;
         border: none !important;
         box-shadow: none !important;
+        padding: 0 !important;
       }
       .pulpito-view {
         display: block !important;
@@ -618,9 +641,32 @@
     </main>
   </div>
 
+  <nav class="bottom-nav" aria-label="Navegación rápida">
+    <button type="button" id="navInicio">Inicio</button>
+    <button type="button" id="navNuevo" class="primary">+ Nuevo</button>
+    <button type="button" id="navRespaldo">Copia</button>
+  </nav>
+
   <script>
     const STORAGE_KEY = "mensajero_sermones_privados_v1";
     const BACKUP_KEY = "mensajero_ultimo_respaldo_v1";
+    let memoriaRespaldo = {};
+
+    function leerStorage(clave) {
+      try {
+        return localStorage.getItem(clave);
+      } catch (e) {
+        return memoriaRespaldo[clave] ?? null;
+      }
+    }
+
+    function escribirStorage(clave, valor) {
+      try {
+        localStorage.setItem(clave, valor);
+      } catch (e) {
+        memoriaRespaldo[clave] = valor;
+      }
+    }
 
     const LABELS_TIPO = {
       expositivo: "Expositivo",
@@ -687,16 +733,16 @@
 
     function cargarEstado() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = leerStorage(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.sermones) && parsed.sermones.length > 0) {
+          if (parsed && Array.isArray(parsed.sermones) && parsed.sermones.length > 0) {
             return {
               sermones: parsed.sermones.map((s) => ({
                 tipo: "expositivo",
                 tipoPersonalizado: "",
                 estadoMsg: "borrador",
-                ...s
+                ...(s || {})
               })),
               activoId: parsed.activoId || parsed.sermones[0].id
             };
@@ -710,7 +756,7 @@
     let estado = cargarEstado();
 
     function persistir(marcarHora = true) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+      escribirStorage(STORAGE_KEY, JSON.stringify(estado));
       if (marcarHora) {
         const hora = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         document.getElementById("estadoGuardado").textContent = "Guardado local · " + hora;
@@ -721,17 +767,26 @@
 
     function actualizarEstadoRespaldo() {
       const el = document.getElementById("estadoRespaldo");
-      const last = localStorage.getItem(BACKUP_KEY);
+      const last = leerStorage(BACKUP_KEY);
       if (!last) {
         el.textContent = "Sugerencia: guarda una copia periódica.";
         return;
       }
       const d = new Date(last);
+      if (Number.isNaN(d.getTime())) {
+        el.textContent = "Sugerencia: guarda una copia periódica.";
+        return;
+      }
       const dias = Math.floor((Date.now() - d.getTime()) / (1000 * 60 * 60 * 24));
       el.textContent = `Última copia: ${d.toLocaleDateString("es-DO")} (${dias === 0 ? "hoy" : "hace " + dias + " d"})`;
     }
 
     function getActivo() {
+      if (!Array.isArray(estado.sermones) || estado.sermones.length === 0) {
+        const inicial = crearSermonVacio();
+        estado.sermones = [inicial];
+        estado.activoId = inicial.id;
+      }
       return estado.sermones.find((s) => s.id === estado.activoId) || estado.sermones[0];
     }
 
@@ -887,10 +942,8 @@
         `# ${s.tema || "Mensaje"}`,
         `**Tipo:** ${etiquetaTipo(s)} · **Estado:** ${LABELS_ESTADO[s.estadoMsg] || "Borrador"}`,
         `**Base bíblica:** ${s.base || ""}`,
-        `## Introducción\n${s.introduccion || ""}`,
-        `## Desarrollo\n${s.desarrollo || ""}`,
-        `## Aplicación\n${s.aplicacion || ""}`,
-        `## Notas\n${s.notas || ""}`
+        `## Introducción\n${s.introduccion \vert{}\vert{} ""}`, `## Desarrollo\n${s.desarrollo || ""}`,
+        `## Aplicación\n${s.aplicacion \vert{}\vert{} ""}`, `## Notas\n${s.notas || ""}`
       ].join("\n\n");
 
       const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
@@ -910,7 +963,7 @@
       a.download = "respaldo-mensajero-sermones.json";
       a.click();
       URL.revokeObjectURL(url);
-      localStorage.setItem(BACKUP_KEY, new Date().toISOString());
+      escribirStorage(BACKUP_KEY, new Date().toISOString());
       actualizarEstadoRespaldo();
     });
 
@@ -968,8 +1021,8 @@
         <section class="pulpito-sec">
           <h3>${titulo}</h3>
           <p>${escapeHtml(valor || "—")}</p>
-        </section>
-      `;
+
+        `;
 
       vista.style.setProperty("--pulpito-size", tamPulpito + "px");
       vista.innerHTML = `
@@ -1038,4 +1091,56 @@
       const w = window.open("", "_blank", "width=800,height=900");
       if (!w) {
         const prevHidden = vista.hidden;
-        vista.hidden =
+        vista.hidden = false;
+        window.print();
+        vista.hidden = prevHidden;
+        return;
+      }
+      w.document.open();
+      w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Imprimir mensaje</title><style>body{font-family:system-ui,-apple-system,sans-serif;color:#0f172a;margin:24px;line-height:1.6}.pulpito-header{display:flex;justify-content:space-between;border-bottom:1.5px solid #0f172a;padding-bottom:10px;margin-bottom:16px}.pulpito-marca{font-weight:800;letter-spacing:.14em;text-transform:uppercase}.pulpito-base{color:#334155;margin-bottom:18px;text-transform:uppercase;font-size:.9rem}.pulpito-sec{margin-top:16px;border-top:1px solid #cbd5e1;padding-top:10px}.pulpito-sec h3{margin:0 0 6px;font-size:.85rem;text-transform:uppercase}.pulpito-sec p{margin:0;white-space:pre-wrap}</style></head><body>${vista.innerHTML}</body></html>`);
+      w.document.close();
+      w.focus();
+      setTimeout(() => w.print(), 250);
+    });
+
+    document.getElementById("btnPulpito").addEventListener("click", () => {
+      renderVistaPulpito();
+      document.getElementById("vistaPulpito").hidden = false;
+      document.body.classList.add("pulpito");
+      window.scrollTo(0, 0);
+    });
+
+    document.getElementById("btnSalirPulpito").addEventListener("click", async () => {
+      document.getElementById("vistaPulpito").hidden = true;
+      document.body.classList.remove("pulpito");
+      if (wakeLockSentinel) {
+        try { await wakeLockSentinel.release(); } catch (e) {}
+        wakeLockSentinel = null;
+        document.getElementById("btnWakeLock").textContent = "Pantalla: Auto";
+      }
+    });
+
+    document.getElementById("buscar").addEventListener("input", renderLista);
+
+    document.getElementById("navInicio").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("navNuevo").addEventListener("click", () => {
+      document.getElementById("btnNuevo").click();
+    });
+    document.getElementById("navRespaldo").addEventListener("click", () => {
+      document.getElementById("btnExportJson").click();
+    });
+
+    cargarEditor();
+    renderLista();
+    persistir(false);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
