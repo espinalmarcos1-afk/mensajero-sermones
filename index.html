@@ -1005,16 +1005,12 @@
         alert("No se pudo restaurar el archivo. Verifica que sea una copia válida.");
       } finally {
         e.target.value = "";
-      document.getElementById("btnPulpito").addEventListener("click", async () => {
-  renderVistaPulpito();
-  document.getElementById("vistaPulpito").hidden = false;
-  document.body.classList.add("pulpito");
-  window.scrollTo(0, 0);
+      }
+    });
 
-  if (!wakeLockSentinel) {
-    await toggleWakeLock();
-  }
-});
+    function renderVistaPulpito() {
+      const s = getActivo();
+      const vista = document.getElementById("vistaPulpito");
       if (!s || !vista) return;
 
       const fechaTexto = new Date().toLocaleDateString("es-DO", {
@@ -1109,11 +1105,14 @@
       setTimeout(() => w.print(), 250);
     });
 
-    document.getElementById("btnPulpito").addEventListener("click", () => {
+    document.getElementById("btnPulpito").addEventListener("click", async () => {
       renderVistaPulpito();
       document.getElementById("vistaPulpito").hidden = false;
       document.body.classList.add("pulpito");
       window.scrollTo(0, 0);
+      if (!wakeLockSentinel) {
+        await toggleWakeLock();
+      }
     });
 
     document.getElementById("btnSalirPulpito").addEventListener("click", async () => {
@@ -1122,7 +1121,11 @@
       if (wakeLockSentinel) {
         try { await wakeLockSentinel.release(); } catch (e) {}
         wakeLockSentinel = null;
-            document.getElementById("buscar").addEventListener("input", renderLista);
+        document.getElementById("btnWakeLock").textContent = "Pantalla: Auto";
+      }
+    });
+
+    document.getElementById("buscar").addEventListener("input", renderLista);
 
     document.getElementById("navInicio").addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1152,12 +1155,13 @@
     }
   </script>
   <script>
-  window.addEventListener("error", function (e) {
-    alert("Error JS: " + e.message + " (línea " + e.lineno + ")");
-  });
-  window.addEventListener("unhandledrejection", function (e) {
-    alert("Error Promise: " + (e.reason && e.reason.message ? e.reason.message : e.reason));
-  });
+    window.addEventListener("error", function (e) {
+      alert("Error JS: " + e.message + " (línea " + e.lineno + ")");
+    });
+    window.addEventListener("unhandledrejection", function (e) {
+      alert("Error Promise: " + (e.reason && e.reason.message ? e.reason.message : e.reason));
+    });
   </script>
 </body>
 </html>
+
