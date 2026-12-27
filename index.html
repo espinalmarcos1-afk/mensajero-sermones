@@ -1122,18 +1122,15 @@
       if (wakeLockSentinel) {
         try { await wakeLockSentinel.release(); } catch (e) {}
         wakeLockSentinel = null;
-        document.getElementById("btnWakeLock").textContent = "Pantalla: Auto";
-      }
-    });
-
-    document.getElementById("buscar").addEventListener("input", renderLista);
+            document.getElementById("buscar").addEventListener("input", renderLista);
 
     document.getElementById("navInicio").addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
     document.getElementById("navNuevo").addEventListener("click", () => {
       document.getElementById("btnNuevo").click();
-      document.getElementById("navRespaldo").addEventListener("click", () => {
+    });
+    document.getElementById("navRespaldo").addEventListener("click", () => {
       document.getElementById("btnExportJson").click();
     });
 
@@ -1148,13 +1145,6 @@
     renderLista();
     persistir(false);
 
-    
-    });
-
-    cargarEditor();
-    renderLista();
-    persistir(false);
-
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -1163,4 +1153,3 @@
   </script>
 </body>
 </html>
-
